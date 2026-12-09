@@ -9,7 +9,17 @@ authors = [
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.12"
-keywords = ["camara", "quantilica", "dados-abertos", "lake", "brazil"]
+keywords = [
+    "camara",
+    "camara-dos-deputados",
+    "dados-abertos",
+    "proposicoes",
+    "votacoes",
+    "cota-parlamentar",
+    "quantilica",
+    "lake",
+    "brazil",
+]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Environment :: Console",
@@ -20,17 +30,19 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Utilities",
     "Typing :: Typed",
 ]
 dependencies = [
-    "quantilica-core>=0.19.0",
+    "quantilica-core>=0.30.0",
 ]
 
 [project.optional-dependencies]
 analysis = [
+    "duckdb>=1.0.0",
     "polars>=1.0.0",
-    "quantilica-analytics>=0.7.0",
+    "quantilica-analytics>=0.18.1",
 ]
 
 [project.urls]
@@ -55,7 +67,10 @@ dev = [
     "ruff>=0.9.0",
     "pytest>=8.0.0",
     "pytest-cov>=7.1",
-    "quantilica-cli>=0.22.0",
+    # Só para os testes: o plugin consome o que o host já traz (FetcherApp,
+    # CheckPlanItem). Piso = 0.34.0, a que o fluxo do check e do sync usa aqui.
+    "quantilica-cli>=0.34.0",
+    "quantilica-core[docs]>=0.30.0",
     "typer>=0.15.0",
     "rich>=13.0.0",
 ]
