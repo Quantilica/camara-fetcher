@@ -11,6 +11,8 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 - Teste da saída do `convert` sem o extra `analysis`.
 
+- Teste que percorre o catálogo inteiro e confere que grupo, pasta do bruto, dataset do lake e prefixo do arquivo coincidem, que os ids seguem a gramática e que `historico` é só um nome de grupo da CLI (os anos anteriores a 2019), nunca uma pasta.
+
 ## [0.1.0] - 2026-12-09
 
 ### Adicionado
