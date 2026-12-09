@@ -191,9 +191,9 @@ def test_cota_zip_regerado_com_data_nova_dentro_e_skipped(
 
 
 def test_entrada_fora_do_r1_nunca_vai_a_rede(fonte: Fonte, app, tmp_path: Path) -> None:
-    entrada = _entrada(fonte, download=False, download_note="fora do R1")
+    entrada = _entrada(fonte, download=False, download_note="fora da primeira versão")
     caminho = fetcher.download_entry(entrada, tmp_path)
-    assert fetcher.download_skip_reason(entrada, caminho) == "fora do R1"
+    assert fetcher.download_skip_reason(entrada, caminho) == "fora da primeira versão"
     assert not caminho.exists()
     item = fetcher.check_entry(entrada, tmp_path)
     assert item.action == "skip-up-to-date" and item.reason.startswith("nao-baixa")

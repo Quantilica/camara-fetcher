@@ -8,6 +8,7 @@ from camara_fetcher.catalog import (
     GROUP_ALIASES,
     GROUPS,
     HISTORICO,
+    NOTA_FORA_DO_R1,
     R1_GROUPS,
     list_datasets,
 )
@@ -45,10 +46,7 @@ def test_catalogo_mostra_tudo_com_o_baixavel_marcado() -> None:
     baixam = [e for e in todos if e["download"]]
     nao_baixam = [e for e in todos if not e["download"]]
     assert baixam and nao_baixam
-    assert all(
-        e["download_note"] == "fora do R1: entra numa release seguinte"
-        for e in nao_baixam
-    )
+    assert all(e["download_note"] == NOTA_FORA_DO_R1 for e in nao_baixam)
     # todo dataset que não é do R1 aparece no catálogo
     ids_nao_r1 = {f.dataset_id for f in FAMILIAS if not f.r1}
     assert ids_nao_r1 == {e["group"] for e in nao_baixam}

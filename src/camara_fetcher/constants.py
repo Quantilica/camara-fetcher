@@ -29,7 +29,7 @@ ARQUIVOS_URL = f"https://{ARQUIVOS_HOST}/arquivos"
 COTA_URL = f"https://{COTA_HOST}/cotas/Ano-{{ano}}.csv.zip"
 
 ANO_R1 = 2019
-"""Primeiro ano do R1; os anos anteriores ficam no grupo ``historico``."""
+"""Primeiro ano do conjunto padrão; os anos anteriores ficam no grupo ``historico``."""
 
 LEGISLATURA_REFERENCIA = 57
 ANO_LEGISLATURA_REFERENCIA = 2023
@@ -108,7 +108,7 @@ FAMILIAS: tuple[Familia, ...] = (
         51,
     ),
     _snapshot("legislaturas", "legislaturas", "Legislaturas"),
-    # Fora da R1: entram no catálogo e baixam em releases seguintes.
+    # Fora do conjunto padrão: entram no catálogo e baixam em releases seguintes.
     _anual("eventos", "eventos", "Eventos", 1991, r1=False),
     _anual("eventosOrgaos", "eventos-orgaos", "Órgãos dos eventos", 1991, r1=False),
     _anual(

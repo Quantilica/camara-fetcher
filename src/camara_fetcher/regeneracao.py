@@ -18,8 +18,8 @@ versão anterior, com o ``quantilica.core.regeneration``:
 * ``new``: primeira versão; só grava o hash.
 
 A Câmara não publica coluna de carimbo de geração nos CSVs (conferido em
-09/12/2026 nos 17 datasets do R1), então a regra não ignora coluna nenhuma: só o
-contêiner (BOM, quebra de linha, ZIP) é normalizado.
+09/12/2026 nos 17 datasets do conjunto padrão), então a regra não ignora coluna
+nenhuma: só o contêiner (BOM, quebra de linha, ZIP) é normalizado.
 """
 
 from __future__ import annotations

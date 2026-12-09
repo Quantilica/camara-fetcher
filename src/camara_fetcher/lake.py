@@ -1,6 +1,6 @@
 """Universal Hive Parquet Lake converter for camara-fetcher.
 
-Um dataset por padrão de arquivo do R1 (17), todos com ``ano=``:
+Um dataset por padrão de arquivo do conjunto padrão (17), todos com ``ano=``:
 
 * por ano (``proposicoes``, ``votacoes`` e as famílias deles) e a cota
   parlamentar: ``ano`` vem do nome (``..._2024@...``);
@@ -37,7 +37,12 @@ except ImportError as exc:
         "--index https://index.quantilica.com/simple/"
     ) from exc
 
-from quantilica.core.lake import DatasetDescriptor, Planned, select_current
+from quantilica.core.lake import (
+    DatasetDescriptor,
+    Planned,
+    partition_types_for,
+    select_current,
+)
 
 from camara_fetcher import __version__
 
@@ -141,8 +146,8 @@ class CamaraConverter:
         """Para cada bruto, o dataset que ele alimenta (ou por que não gera Parquet).
 
         Só a versão vigente de cada arquivo lógico gera Parquet; as anteriores
-        são ``superado``. Arquivos fora das pastas dos datasets do R1 não são
-        listados.
+        são ``superado``. Arquivos fora das pastas dos datasets do conjunto padrão
+        não são listados.
         """
         raiz = Path(input_dir)
         if not raiz.is_dir():
@@ -192,7 +197,7 @@ class CamaraConverter:
                 dataset_id=dataset_id,
                 alias=spec.alias,
                 partition_keys=list(spec.partition_keys),
-                partition_types=spec.partition_types,
+                partition_types=partition_types_for(spec.partition_keys),
             )
             escritor = LakeWriter(lago / SOURCE_ID / dataset_id, descritor, force=force)
             with escritor.session():

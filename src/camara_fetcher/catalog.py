@@ -3,16 +3,16 @@
 Cada dataset é um grupo (``proposicoes``, ``proposicoes-autores``...), e a
 entrada de cada período leva ``group == dataset_id``: é o nome da pasta do
 bruto e o ``dataset_id`` do manifesto. Os apelidos agrupam as famílias
-(``proposicoes`` baixa as três; ``padrao`` baixa o R1 inteiro).
+(``proposicoes`` baixa as três; ``padrao`` baixa o conjunto padrão inteiro).
 
 O catálogo mostra tudo o que a fonte publica, com o baixável marcado
 (``download`` e ``download_note``, convenção do ADR de frescor do SDK):
 
-* R1 (``download: True``): de 2019 em diante e os arquivos únicos;
-* ``historico``: os anos anteriores a 2019 dos datasets do R1, que só baixam
-  quando o grupo é pedido (``sync historico``);
-* fora do R1 (``download: False``): eventos, licitações, grupos, funcionários e
-  TECAD, que ficam para uma release seguinte.
+* conjunto padrão (``download: True``): de 2019 em diante e os arquivos únicos;
+* ``historico``: os anos anteriores a 2019 dos datasets do conjunto padrão, que
+  só baixam quando o grupo é pedido (``sync historico``);
+* fora do conjunto padrão (``download: False``): eventos, licitações, grupos,
+  funcionários e TECAD, que ficam para uma versão seguinte.
 """
 
 from __future__ import annotations
@@ -38,8 +38,8 @@ __all__ = [
 ]
 
 HISTORICO = "historico"
-NOTA_FORA_DO_R1 = "fora do R1: entra numa release seguinte"
-NOTA_HISTORICO = "histórico anterior a 2019: sync historico"
+NOTA_FORA_DO_R1 = "ainda não coletado por este pacote (entra numa versão seguinte)"
+NOTA_HISTORICO = "anterior a 2019: baixa com `sync historico`"
 
 
 def _entry(
@@ -117,7 +117,7 @@ GROUPS: dict[str, dict[str, Any]] = {
     familia.dataset_id: {"name": familia.titulo, "entries": []} for familia in FAMILIAS
 }
 GROUPS[HISTORICO] = {
-    "name": "Anos anteriores a 2019 dos datasets do R1 (carga única)",
+    "name": "Anos anteriores a 2019 dos datasets do conjunto padrão (carga única)",
     "entries": [],
 }
 
@@ -178,7 +178,8 @@ def list_datasets(
 ) -> list[dict[str, Any]]:
     """Entradas de um grupo, de um apelido de família ou (``None``) de todos.
 
-    Os anos anteriores a 2019 dos datasets do R1 saem só no grupo ``historico``.
+    Os anos anteriores a 2019 dos datasets do conjunto padrão saem só no grupo
+    ``historico``.
     """
     hoje = hoje or dt.date.today()
     if group is None:

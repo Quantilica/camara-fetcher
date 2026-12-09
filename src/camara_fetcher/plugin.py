@@ -61,8 +61,8 @@ class CamaraFetcherApp(FetcherApp):
       baixado todo dia;
     * ``download_entry``: depois do download, o detector de regeração
       (:mod:`camara_fetcher.regeneracao`) descarta o arquivo que só foi regerado;
-    * entradas com ``download: False`` (fora do R1) aparecem no ``list`` e nunca
-      geram requisição.
+    * entradas com ``download: False`` (fora do conjunto padrão) aparecem no
+      ``list`` e nunca geram requisição.
     """
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
@@ -119,7 +119,7 @@ class CamaraFetcherApp(FetcherApp):
                 eid,
                 output_dir,
                 "skip-up-to-date",
-                f"nao-baixa: {entry.get('download_note', 'fora do R1')}",
+                f"nao-baixa: {entry.get('download_note', 'fora do catálogo coletado')}",
                 local,
             )
         if local is not None:
@@ -212,7 +212,7 @@ ALIASES: dict[str, list[str]] = {a: list(g) for a, g in GROUP_ALIASES.items()}
 def _resolver(
     padrao: Callable[[Iterable[str] | None], list[str]],
 ) -> Callable[[Iterable[str] | None], list[str]]:
-    """Sem grupos pedidos, só o R1 (o ``historico`` e o resto pedem-se pelo nome)."""
+    """Sem grupos pedidos, só o conjunto padrão; o resto se pede pelo nome."""
 
     def resolve(keys: Iterable[str] | None = None) -> list[str]:
         return padrao(R1_GROUPS if keys is None else keys)
