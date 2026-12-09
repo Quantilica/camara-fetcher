@@ -1,0 +1,4 @@
+﻿"idVotacao";"uriVotacao";"dataHoraVoto";"voto";"deputado_id";"deputado_uri";"deputado_nome";"deputado_siglaPartido";"deputado_uriPartido";"deputado_siglaUf";"deputado_idLegislatura";"deputado_urlFoto"
+"1009";"https://exemplo.invalido/uriVotacao/1";"2024-01-11";"voto 1";"1011";"https://exemplo.invalido/deputado_uri/1";"deputado_nome 1";"deputado_siglaPartido 1";"deputado_uriPartido 1";"deputado_siglaUf 1";"deputado_idLegislatura 1";"https://exemplo.invalido/deputado_urlFoto/1"
+"2009";"https://exemplo.invalido/uriVotacao/2";"2024-02-12";"Ação ç ã voto";"2011";"https://exemplo.invalido/deputado_uri/2";"Ação ç ã deputado_nome";"Ação ç ã deputado_siglaPartido";"Ação ç ã deputado_uriPartido";"Ação ç ã deputado_siglaUf";"Ação ç ã deputado_idLegislatura";"https://exemplo.invalido/deputado_urlFoto/2"
+"";"";"";"";"3011";"";"";"";"";"";"";""

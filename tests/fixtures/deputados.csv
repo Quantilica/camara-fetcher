@@ -1,0 +1,5 @@
+﻿"uri";"nome";"idLegislaturaInicial";"idLegislaturaFinal";"nomeCivil";"cpf";"siglaSexo";"urlRedeSocial";"urlWebsite";"dataNascimento";"dataFalecimento";"ufNascimento";"municipioNascimento"
+"https://exemplo.invalido/uri/1";"nome 1";"1020";"1018";"nomeCivil 1";"000.000.000-00";"siglaSexo 1";"https://exemplo.invalido/urlRedeSocial/1";"https://exemplo.invalido/urlWebsite/1";"2024-01-11";"2024-01-11";"ufNascimento 1";"municipioNascimento 1"
+"https://exemplo.invalido/uri/2";"Texto com ponto e vírgula; aspas ""citadas"" e
+quebra de linha (nome)";"2020";"2018";"Ação ç ã nomeCivil";"000.000.000-00";"Ação ç ã siglaSexo";"https://exemplo.invalido/urlRedeSocial/2";"https://exemplo.invalido/urlWebsite/2";"2024-02-12";"2024-02-12";"Ação ç ã ufNascimento";"Ação ç ã municipioNascimento"
+"";"";"";"";"";"";"";"";"";"";"";"";""

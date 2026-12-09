@@ -1,0 +1,6 @@
+﻿"uri";"sigla";"apelido";"nome";"nomePublicacao";"codTipoOrgao";"tipoOrgao";"dataInicio";"dataInstalacao";"dataFim";"dataFimOriginal";"codSituacao";"descricaoSituacao";"casa";"sala";"urlWebsite"
+"https://exemplo.invalido/uri/1";"sigla 1";"apelido 1";"nome 1";"nomePublicacao 1";"1012";"tipoOrgao 1";"2024-01-11";"2024-01-11";"2024-01-11";"2024-01-11";"1011";"descricaoSituacao 1";"casa 1";"sala 1";"https://exemplo.invalido/urlWebsite/1"
+"https://exemplo.invalido/uri/2";"Ação ç ã sigla";"Ação ç ã apelido";"Texto com ponto e vírgula; aspas ""citadas"" e
+quebra de linha (nome)";"Ação ç ã nomePublicacao";"2012";"Ação ç ã tipoOrgao";"2024-02-12";"2024-02-12";"2024-02-12";"2024-02-12";"2011";"Texto com ponto e vírgula; aspas ""citadas"" e
+quebra de linha (descricaoSituacao)";"Ação ç ã casa";"Ação ç ã sala";"https://exemplo.invalido/urlWebsite/2"
+"";"";"";"";"";"";"";"";"";"";"";"";"";"";"";""

@@ -1,0 +1,5 @@
+﻿"id";"uri";"titulo";"entidade";"entidadeUF";"entidadePais";"anoInicio";"anoFim"
+"1002";"https://exemplo.invalido/uri/1";"titulo 1";"entidade 1";"entidadeUF 1";"entidadePais 1";"anoInicio 1";"anoFim 1"
+"2002";"https://exemplo.invalido/uri/2";"Texto com ponto e vírgula; aspas ""citadas"" e
+quebra de linha (titulo)";"Ação ç ã entidade";"Ação ç ã entidadeUF";"Ação ç ã entidadePais";"Ação ç ã anoInicio";"Ação ç ã anoFim"
+"3002";"";"";"";"";"";"";""

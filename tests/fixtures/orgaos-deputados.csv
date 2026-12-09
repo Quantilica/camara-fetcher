@@ -1,0 +1,4 @@
+﻿"uriOrgao";"siglaOrgao";"nomeOrgao";"nomePublicacaoOrgao";"uriDeputado";"nomeDeputado";"siglaPartido";"siglaUF";"cargo";"dataInicio";"dataFim"
+"https://exemplo.invalido/uriOrgao/1";"siglaOrgao 1";"nomeOrgao 1";"nomePublicacaoOrgao 1";"https://exemplo.invalido/uriDeputado/1";"nomeDeputado 1";"siglaPartido 1";"siglaUF 1";"cargo 1";"2024-01-11";"2024-01-11"
+"https://exemplo.invalido/uriOrgao/2";"Ação ç ã siglaOrgao";"Ação ç ã nomeOrgao";"Ação ç ã nomePublicacaoOrgao";"https://exemplo.invalido/uriDeputado/2";"Ação ç ã nomeDeputado";"Ação ç ã siglaPartido";"Ação ç ã siglaUF";"Ação ç ã cargo";"2024-02-12";"2024-02-12"
+"";"";"";"";"";"";"";"";"";"";""

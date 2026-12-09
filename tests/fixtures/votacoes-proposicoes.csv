@@ -1,0 +1,7 @@
+﻿"idVotacao";"uriVotacao";"data";"descricao";"proposicao_id";"proposicao_uri";"proposicao_titulo";"proposicao_ementa";"proposicao_codTipo";"proposicao_siglaTipo";"proposicao_numero";"proposicao_ano"
+"1009";"https://exemplo.invalido/uriVotacao/1";"2024-01-11";"descricao 1";"1013";"https://exemplo.invalido/proposicao_uri/1";"proposicao_titulo 1";"proposicao_ementa 1";"proposicao_codTipo 1";"proposicao_siglaTipo 1";"proposicao_numero 1";"proposicao_ano 1"
+"2009";"https://exemplo.invalido/uriVotacao/2";"2024-02-12";"Texto com ponto e vírgula; aspas ""citadas"" e
+quebra de linha (descricao)";"2013";"https://exemplo.invalido/proposicao_uri/2";"Texto com ponto e vírgula; aspas ""citadas"" e
+quebra de linha (proposicao_titulo)";"Texto com ponto e vírgula; aspas ""citadas"" e
+quebra de linha (proposicao_ementa)";"Ação ç ã proposicao_codTipo";"Ação ç ã proposicao_siglaTipo";"Ação ç ã proposicao_numero";"Ação ç ã proposicao_ano"
+"";"";"";"";"3013";"";"";"";"";"";"";""

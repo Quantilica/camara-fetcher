@@ -1,0 +1,5 @@
+﻿"idVotacao";"uriVotacao";"siglaOrgao";"descricao";"siglaBancada";"uriBancada";"orientacao"
+"1009";"https://exemplo.invalido/uriVotacao/1";"siglaOrgao 1";"descricao 1";"siglaBancada 1";"https://exemplo.invalido/uriBancada/1";"orientacao 1"
+"2009";"https://exemplo.invalido/uriVotacao/2";"Ação ç ã siglaOrgao";"Texto com ponto e vírgula; aspas ""citadas"" e
+quebra de linha (descricao)";"Ação ç ã siglaBancada";"https://exemplo.invalido/uriBancada/2";"Ação ç ã orientacao"
+"";"";"";"";"";"";""

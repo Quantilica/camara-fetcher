@@ -1,0 +1,7 @@
+﻿"id";"uri";"titulo";"deputado_.id";"deputado_.uri";"deputado_.uriPartido";"deputado_.nome";"deputado_.siglaUf";"deputado_.idLegislatura";"deputado_.urlFoto";"deputado_.codTitulo";"deputado_.titulo";"dataInicio";"dataFim"
+"1002";"https://exemplo.invalido/uri/1";"titulo 1";"1012";"https://exemplo.invalido/deputado_.uri/1";"deputado_.uriPartido 1";"deputado_.nome 1";"deputado_.siglaUf 1";"deputado_.idLegislatura 1";"https://exemplo.invalido/deputado_.urlFoto/1";"deputado_.codTitulo 1";"deputado_.titulo 1";"2024-01-11";"2024-01-11"
+"2002";"https://exemplo.invalido/uri/2";"Texto com ponto e vírgula; aspas ""citadas"" e
+quebra de linha (titulo)";"2012";"https://exemplo.invalido/deputado_.uri/2";"Ação ç ã deputado_.uriPartido";"Ação ç ã deputado_.nome";"Ação ç ã deputado_.siglaUf";"Ação ç ã deputado_.idLegislatura";"https://exemplo.invalido/deputado_.urlFoto/2";"Texto com ponto e vírgula; aspas ""citadas"" e
+quebra de linha (deputado_.codTitulo)";"Texto com ponto e vírgula; aspas ""citadas"" e
+quebra de linha (deputado_.titulo)";"2024-02-12";"2024-02-12"
+"3002";"";"";"3012";"";"";"";"";"";"";"";"";"";""

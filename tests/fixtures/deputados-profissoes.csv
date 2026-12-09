@@ -1,0 +1,5 @@
+﻿"uri";"id";"dataHora";"codTipoProfissao";"titulo"
+"https://exemplo.invalido/uri/1";"1002";"2024-01-11";"1016";"titulo 1"
+"https://exemplo.invalido/uri/2";"2002";"2024-02-12";"2016";"Texto com ponto e vírgula; aspas ""citadas"" e
+quebra de linha (titulo)"
+"";"3002";"";"";""
