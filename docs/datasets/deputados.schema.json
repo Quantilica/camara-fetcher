@@ -1,0 +1,115 @@
+{
+  "fonte": "camara",
+  "dataset": "deputados",
+  "gerado_em": "2026-12-09T08:09:12+00:00",
+  "particoes": [
+    "ano"
+  ],
+  "colunas": [
+    {
+      "nome": "uri",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "nome",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "idlegislaturainicial",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "idlegislaturafinal",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "nomecivil",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "cpf",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "siglasexo",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "urlredesocial",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "urlwebsite",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "datanascimento",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "datafalecimento",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "ufnascimento",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "municipionascimento",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    }
+  ],
+  "arquivos": 1
+}

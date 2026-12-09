@@ -1,0 +1,123 @@
+{
+  "fonte": "camara",
+  "dataset": "frentes-deputados",
+  "gerado_em": "2026-12-09T08:09:12+00:00",
+  "particoes": [
+    "ano"
+  ],
+  "colunas": [
+    {
+      "nome": "id",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "uri",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "titulo",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "deputado_id",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "deputado_uri",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "deputado_uripartido",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "deputado_nome",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "deputado_siglauf",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "deputado_idlegislatura",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "deputado_urlfoto",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "deputado_codtitulo",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "deputado_titulo",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "datainicio",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    },
+    {
+      "nome": "datafim",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2026",
+      "periodo_fim": "2026"
+    }
+  ],
+  "arquivos": 1
+}

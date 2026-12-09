@@ -1,0 +1,107 @@
+{
+  "fonte": "camara",
+  "dataset": "votacoes-votos",
+  "gerado_em": "2026-12-09T08:09:12+00:00",
+  "particoes": [
+    "ano"
+  ],
+  "colunas": [
+    {
+      "nome": "idvotacao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "urivotacao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "datahoravoto",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "voto",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "deputado_id",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "deputado_uri",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "deputado_nome",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "deputado_siglapartido",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "deputado_uripartido",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "deputado_siglauf",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "deputado_idlegislatura",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "deputado_urlfoto",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    }
+  ],
+  "arquivos": 1
+}

@@ -1,0 +1,171 @@
+{
+  "fonte": "camara",
+  "dataset": "votacoes",
+  "gerado_em": "2026-12-09T08:09:12+00:00",
+  "particoes": [
+    "ano"
+  ],
+  "colunas": [
+    {
+      "nome": "id",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "uri",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "data",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "datahoraregistro",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "idorgao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "uriorgao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "siglaorgao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "idevento",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "urievento",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "aprovacao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "votossim",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "votosnao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "votosoutros",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "descricao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "ultimaaberturavotacao_datahoraregistro",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "ultimaaberturavotacao_descricao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "ultimaapresentacaoproposicao_datahoraregistro",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "ultimaapresentacaoproposicao_descricao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "ultimaapresentacaoproposicao_idproposicao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "ultimaapresentacaoproposicao_uriproposicao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    }
+  ],
+  "arquivos": 1
+}

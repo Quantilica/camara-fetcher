@@ -1,0 +1,107 @@
+{
+  "fonte": "camara",
+  "dataset": "votacoes-proposicoes",
+  "gerado_em": "2026-12-09T08:09:12+00:00",
+  "particoes": [
+    "ano"
+  ],
+  "colunas": [
+    {
+      "nome": "idvotacao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "urivotacao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "data",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "descricao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "proposicao_id",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "proposicao_uri",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "proposicao_titulo",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "proposicao_ementa",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "proposicao_codtipo",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "proposicao_siglatipo",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "proposicao_numero",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    },
+    {
+      "nome": "proposicao_ano",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2012",
+      "periodo_fim": "2012"
+    }
+  ],
+  "arquivos": 1
+}

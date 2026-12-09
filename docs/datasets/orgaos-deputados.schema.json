@@ -1,0 +1,100 @@
+{
+  "fonte": "camara",
+  "dataset": "orgaos-deputados",
+  "gerado_em": "2026-12-09T08:09:12+00:00",
+  "particoes": [
+    "ano",
+    "legislatura"
+  ],
+  "colunas": [
+    {
+      "nome": "uriorgao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "siglaorgao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "nomeorgao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "nomepublicacaoorgao",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "urideputado",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "nomedeputado",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "siglapartido",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "siglauf",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "cargo",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "datainicio",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2023"
+    },
+    {
+      "nome": "datafim",
+      "tipos": [
+        "string"
+      ],
+      "periodo_inicio": "2023",
+      "periodo_fim": "2023"
+    }
+  ],
+  "arquivos": 1
+}
