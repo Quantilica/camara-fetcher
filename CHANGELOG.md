@@ -7,12 +7,6 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 ## [Não lançado]
 
-### Adicionado
-
-- Teste da saída do `convert` sem o extra `analysis`.
-
-- Teste que percorre o catálogo inteiro e confere que grupo, pasta do bruto, dataset do lake e prefixo do arquivo coincidem, que os ids seguem a gramática e que `historico` é só um nome de grupo da CLI (os anos anteriores a 2019), nunca uma pasta.
-
 ## [0.1.0] - 2026-12-09
 
 ### Adicionado
@@ -25,3 +19,5 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 - Cliente HTTP do SDK com uma requisição por segundo por host, no máximo duas transferências simultâneas e pausa do host inteiro depois de um 429 (inclusive com corpo HTML).
 - Conversor para o Lake Hive com 17 datasets: `proposicoes`, `proposicoes-autores`, `proposicoes-temas`, `votacoes`, `votacoes-votos`, `votacoes-orientacoes`, `votacoes-objetos`, `votacoes-proposicoes`, `cota-parlamentar`, `deputados`, `deputados-ocupacoes`, `deputados-profissoes`, `frentes`, `frentes-deputados`, `orgaos`, `orgaos-deputados` e `legislaturas`, todos com partição `ano`. O conversor não descarta nem altera colunas e expõe `inventory()`.
 - Documentação dos dados em `docs/`: página da fonte e uma página por dataset, com dicionário de variáveis, cuidados de uso e exemplos.
+- Teste da saída do `convert` sem o extra `analysis`.
+- Teste que percorre o catálogo inteiro e confere que grupo, pasta do bruto, dataset do lake e prefixo do arquivo coincidem, que os ids seguem a gramática e que `historico` é só um nome de grupo da CLI (os anos anteriores a 2019), nunca uma pasta.
