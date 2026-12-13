@@ -1,6 +1,6 @@
 [project]
 name = "camara-fetcher"
-version = "0.1.0"
+version = "0.1.1"
 description = "Coletor e conversor Lake Hive dos dados abertos da Câmara dos Deputados"
 readme = "README.md"
 authors = [
