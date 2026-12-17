@@ -111,15 +111,15 @@ nome = "data_hora_emissao"
 nome_na_fonte = ["datEmissao"]
 tipo = "timestamp"
 formato = "iso"
-descricao = "Data de emissão do documento; a fonte publica a hora, sempre 00:00:00, sem fuso (é um dia de calendário)."
+descricao = "Data e hora de emissão do documento, sem fuso. A hora é 00:00:00 na maior parte das linhas (a fonte informa só o dia); a partir de 2019 parte das linhas traz a hora da emissão (notas fiscais eletrônicas)."
 
 [[coluna]]
 nome = "valor_documento"
 nome_na_fonte = ["vlrDocumento"]
-tipo = "decimal(18,2)"
+tipo = "decimal(18,6)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Valor do documento, em reais, com duas casas decimais."
+descricao = "Valor do documento, em reais. Tem duas casas decimais, exceto em parte das linhas de 2013 a 2015, que trazem até seis casas (valores convertidos de outra moeda)."
 
 [[coluna]]
 nome = "valor_glosa"
@@ -185,7 +185,7 @@ nome = "data_hora_pagamento_restituicao"
 nome_na_fonte = ["datPagamentoRestituicao"]
 tipo = "timestamp"
 formato = "iso"
-descricao = "Data do pagamento da restituição, quando houve; sem fuso."
+descricao = "Data e hora do pagamento da restituição, sem fuso; vazia em todos os registros observados (2008 a 2026), por isso o formato AAAA-MM-DDThh:mm:ss, o mesmo da data de emissão, não foi conferido em dado real."
 
 [[coluna]]
 nome = "valor_restituicao"
@@ -193,7 +193,7 @@ nome_na_fonte = ["vlrRestituicao"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Valor restituído pelo deputado, em reais, quando houve."
+descricao = "Valor restituído pelo deputado, em reais; vazio em todos os registros observados (2008 a 2026), por isso o formato de duas casas com ponto decimal não foi conferido em dado real."
 
 [[coluna]]
 nome = "codigo_deputado_cota"

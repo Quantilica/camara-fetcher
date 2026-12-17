@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+import csv
+import io
 import json
+import zipfile
 from datetime import date, datetime
 from decimal import Decimal
 from importlib import resources
@@ -36,6 +39,7 @@ ARROW = {
     "timestamp": "timestamp[us]",
     "bool": "bool",
     "decimal(18,2)": "decimal128(18, 2)",
+    "decimal(18,6)": "decimal128(18, 6)",
 }
 
 
@@ -50,6 +54,9 @@ def _converter(tmp_path: Path, dataset_id: str, *, csv: bytes | None = None):
         for arquivo in (raw / dataset_id).iterdir():
             if arquivo.suffix == ".csv":
                 arquivo.write_bytes(csv)
+            elif arquivo.suffix == ".zip":  # a cota vem num ZIP com um CSV
+                with zipfile.ZipFile(arquivo, "w") as zf:
+                    zf.writestr("Ano-2024.csv", csv)
     resultado = converter.convert(raw, lake, datasets=[dataset_id])
     return resultado, lake
 
@@ -109,7 +116,7 @@ def test_definicao_nomes_e_descricoes(dataset_id: str) -> None:
         assert nome_conforma(f.name), f"{dataset_id}.{f.name} fora do padrão"
         assert f.tipo in ARROW, f"{dataset_id}.{f.name}: {f.tipo}"
         if f.tipo.startswith("decimal"):
-            assert f.separador_decimal == "." and f.unidade
+            assert f.separador_decimal == "." and f.unidade == "R$"
         if f.tipo == "int32" and f.name.startswith("quantidade_"):
             assert f.unidade
 
@@ -229,9 +236,9 @@ def test_votacoes_tipos_e_valores(tmp_path: Path) -> None:
 def test_cota_valores_decimais_e_data_hora_zerada(tmp_path: Path) -> None:
     primeira, segunda, terceira = _linhas("cota-parlamentar", tmp_path)
 
-    assert primeira["valor_documento"] == Decimal("100.00")
+    assert primeira["valor_documento"] == Decimal("100.000000")
     assert segunda["valor_glosa"] == Decimal("2.99")
-    assert terceira["valor_documento"] == Decimal("1234.56")
+    assert terceira["valor_documento"] == Decimal("1234.560000")
     assert terceira["valor_liquido"] is None  # vazio na fonte
     assert primeira["data_hora_emissao"] == datetime(2024, 1, 11, 0, 0, 0)
     assert primeira["mes"] == 1006
@@ -256,6 +263,41 @@ def test_proposicoes_ano_da_proposicao_nao_choca_com_a_particao(
     assert linhas[1]["ano_proposicao"] == 0  # a fonte tem proposição com ano 0
     assert "ano" not in pq.read_schema(parquet).names
     assert "ano_dado" not in pq.read_schema(parquet).names
+
+
+def _com_valor(dataset_id: str, coluna: str, linha: int, valor: str) -> bytes:
+    """O fixture com o campo ``coluna`` (cabeçalho cru) da ``linha`` trocado."""
+    leitor = csv.reader(
+        io.StringIO(fixture_csv(dataset_id).decode("utf-8-sig"), newline=""),
+        delimiter=";",
+    )
+    cabecalho = next(leitor)
+    linhas = list(leitor)
+    linhas[linha][cabecalho.index(coluna)] = valor
+    saida = io.StringIO(newline="")
+    escritor = csv.writer(
+        saida, delimiter=";", quoting=csv.QUOTE_ALL, lineterminator="\n"
+    )
+    escritor.writerow(cabecalho)
+    escritor.writerows(linhas)
+    return b"\xef\xbb\xbf" + saida.getvalue().encode("utf-8")
+
+
+def test_cota_valor_do_documento_aceita_seis_casas_e_glosa_nao(
+    tmp_path: Path,
+) -> None:
+    bom = _com_valor("cota-parlamentar", "vlrDocumento", 0, "49.2888")
+    resultado, lake = _converter(tmp_path / "bom", "cota-parlamentar", csv=bom)
+
+    assert resultado.errors == []
+    [parquet] = _parquets(lake, "cota-parlamentar")
+    primeira = pq.read_table(parquet, partitioning=None).to_pylist()[0]
+    assert primeira["valor_documento"] == Decimal("49.288800")
+
+    ruim = _com_valor("cota-parlamentar", "vlrGlosa", 0, "2.9912")
+    resultado, _ = _converter(tmp_path / "ruim", "cota-parlamentar", csv=ruim)
+    assert resultado.converted == 0
+    assert "valor_glosa" in resultado.errors[0]
 
 
 def test_orgaos_datas_com_hora_zerada_viram_instante(tmp_path: Path) -> None:
