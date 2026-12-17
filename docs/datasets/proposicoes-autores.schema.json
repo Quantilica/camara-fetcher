@@ -1,107 +1,83 @@
 {
   "fonte": "camara",
   "dataset": "proposicoes-autores",
-  "gerado_em": "2026-12-09T08:09:12+00:00",
+  "gerado_em": "2026-12-17T10:37:21+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "idproposicao",
+      "nome": "codigo_proposicao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "uriproposicao",
+      "nome": "url_api_proposicao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "iddeputadoautor",
+      "nome": "codigo_deputado_autor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "uriautor",
+      "nome": "url_api_autor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "codtipoautor",
+      "nome": "codigo_tipo_autor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "tipoautor",
+      "nome": "descricao_tipo_autor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "nomeautor",
+      "nome": "nome_autor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "siglapartidoautor",
+      "nome": "sigla_partido_autor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "uripartidoautor",
+      "nome": "url_api_partido_autor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "siglaufautor",
+      "nome": "sigla_uf",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "ordemassinatura",
+      "nome": "ordem_assinatura",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+        "int32"
+      ]
     },
     {
-      "nome": "proponente",
+      "nome": "e_proponente",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+        "bool"
+      ]
     }
   ],
-  "arquivos": 1
+  "arquivos": 2
 }

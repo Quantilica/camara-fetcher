@@ -45,7 +45,7 @@ descricao = "Nome civil completo do deputado."
 nome = "cpf"
 nome_na_fonte = ["cpf"]
 tipo = "string"
-descricao = "CPF do deputado, como a fonte publica (vazio em todos os registros observados)."
+descricao = "CPF do deputado, como a fonte publica; vazio em todas as linhas da versão de 2026-12-09 em diante (versões anteriores do arquivo, com CPF, ficam no bruto)."
 
 [[coluna]]
 nome = "sexo"
@@ -63,7 +63,7 @@ descricao = "Endereços das redes sociais do deputado; quando há mais de um, v�
 nome = "url_website"
 nome_na_fonte = ["urlWebsite"]
 tipo = "string"
-descricao = "Endereço do site do deputado, texto livre (alguns valores não são endereços válidos)."
+descricao = "Endereço do site do deputado, texto livre; pode vir com texto antes da URL ou ser um endereço inválido."
 
 [[coluna]]
 nome = "data_nascimento"
@@ -83,7 +83,7 @@ descricao = "Data de falecimento do deputado; vazia quando está vivo."
 nome = "sigla_uf_nascimento"
 nome_na_fonte = ["ufNascimento"]
 tipo = "string"
-descricao = "Sigla da unidade da federação de nascimento do deputado."
+descricao = "Sigla da unidade da federação de nascimento do deputado (AC a TO)."
 
 [[coluna]]
 nome = "nome_municipio_nascimento"

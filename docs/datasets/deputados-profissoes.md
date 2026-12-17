@@ -14,10 +14,10 @@ dataset:
   formato_bruto: "CSV UTF-8 com BOM, separador ponto e vírgula, todos os campos entre aspas, linhas terminadas em LF; textos longos têm quebra de linha dentro das aspas"
   lake: {estado: convertido, particoes: [ano], chave: [], colunas: 5}
   dados_pessoais:
-    - {coluna: id, categoria: "código do deputado ligado à profissão"}
-    - {coluna: titulo, categoria: "profissão declarada pelo deputado"}
+    - {coluna: codigo_deputado, categoria: "código do deputado ligado à profissão"}
+    - {coluna: nome_profissao, categoria: "profissão declarada pelo deputado"}
   eras: []
-  revisado_em: 2026-12-09
+  revisado_em: 2026-12-17
   versao_fetcher: 0.1.0
 ---
 
@@ -47,9 +47,9 @@ Profissões que os deputados declaram, com o código de profissão. Arquivo úni
 | Chave | — |
 | Colunas | 5 |
 | Unidades de medida | — |
-| Dados pessoais | `id` (código do deputado ligado à profissão); `titulo` (profissão declarada pelo deputado) |
+| Dados pessoais | `codigo_deputado` (código do deputado ligado à profissão); `nome_profissao` (profissão declarada pelo deputado) |
 | Eras | nenhuma |
-| Revisado em | 2026-12-09 |
+| Revisado em | 2026-12-17 |
 | Versão do fetcher | 0.1.0 |
 
 ## Origem e coleta
@@ -62,26 +62,27 @@ Profissões que os deputados declaram, com o código de profissão. Arquivo úni
 ## Conteúdo
 
 - 12.765 linhas para 7.898 deputados em 2026-12-09; 173 códigos de profissão.
-- `datahora` e `titulo` vazios em 1.066 linhas, com `codtipoprofissao` = `0`.
+- `data_hora_registro` e `nome_profissao` vazios em 1.066 linhas, com `codigo_tipo_profissao` = `0`.
 - Cabeçalho idêntico em todos os anos amostrados (sem quebra de layout conferida em 2026-12-09).
 
 ## Variáveis
 
-Todas as colunas ficam como texto no lake; o campo vazio vira nulo. A coluna "Na fonte" mostra o cabeçalho do CSV; o lake grava o nome em minúsculas e sem símbolos.
+Tabela derivada do contrato de colunas do fetcher: a coluna "Na fonte" mostra o cabeçalho do CSV e "Coluna no lake" o nome gravado no Parquet.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `uri` | `uri` | texto | Endereço da API v2 do recurso (uma linha por recurso; estável) | URL | todo |
-| `id` | `id` | texto | Código do deputado | inteiro como texto | todo |
-| `datahora` | `dataHora` | texto | Data e hora do registro da profissão | AAAA-MM-DDThh:mm:ss | todo |
-| `codtipoprofissao` | `codTipoProfissao` | texto | Código da profissão | inteiro como texto; `0` sem profissão informada | todo |
-| `titulo` | `titulo` | texto | Nome da profissão | texto | todo |
-| `ano` | carimbo do nome do arquivo | inteiro | Ano da versão vigente do arquivo (`@AAAAMMDD`); é a partição | AAAA | todo |
+| `url_api_deputado` | `uri` | texto | Endereço da API de dados abertos da Câmara (v2) do deputado. | — | — |
+| `codigo_deputado` | `id` | texto | Código do deputado na API da Câmara; se repete uma vez por profissão. | — | — |
+| `data_hora_registro` | `dataHora` | data e hora | Data e hora do registro da profissão, no horário de Brasília da fonte, sem conversão; vazia em parte das linhas. | — | — |
+| `codigo_tipo_profissao` | `codTipoProfissao` | texto | Código da profissão na tabela da Câmara; 0 quando nenhuma profissão foi informada. | — | — |
+| `nome_profissao` | `titulo` | texto | Nome da profissão declarada pelo deputado. | — | — |
 
 ## No lake
 
 - Dataset `camara/deputados-profissoes`, particionado por `ano`; um Parquet por arquivo bruto vigente.
-- Nenhuma coluna é descartada nem tipada: o DuckDB lê tudo como texto (`all_varchar`) e o campo vazio vira nulo. Os nomes saem normalizados (minúsculas, sem acento, `_` no lugar de símbolos).
+- O Parquet é tipado pelo contrato de colunas do fetcher (`contratos/deputados-profissoes.columns.toml`), com nomes descritivos em português.
+- Colunas que não são texto: instantes sem fuso, no horário de Brasília da fonte (`timestamp`): `data_hora_registro`.
+- As demais colunas (códigos, endereços, nomes e textos livres) são `string`, sem tirar zeros à esquerda; o campo vazio vira nulo. Uma coluna nova na fonte faz a conversão do arquivo falhar até entrar no contrato.
 - Arquivo único: `ano` é o ano do carimbo `@AAAAMMDD` da versão vigente.
 - O conversor lê só a versão vigente de cada arquivo (a de carimbo mais novo) e pula o que o lake já tem pelo sha256 do bruto.
 
@@ -90,6 +91,8 @@ Todas as colunas ficam como texto no lake; o campo vazio vira nulo. A coluna "Na
 - **`0` é "sem profissão informada"**, não uma profissão.
 - **Dado pessoal publicado como está** (profissão do deputado).
 - Conferido em 2026-12-09 com o fetcher 0.1.0 (12.765 linhas, lake = bruto).
+- **Tipos e falhas.** O Parquet é tipado (veja a tabela Variáveis). Um valor fora do formato do contrato derruba a conversão do arquivo quando passa de 0,1% das linhas; abaixo disso vira nulo e a contagem fica no rodapé do Parquet (`quantilica.cast_nulls`).
+- Conversão tipada conferida em 2026-12-17 contra os arquivos reais da fonte (o arquivo único vigente da fonte, lido por inteiro): nenhum valor falhou no cast.
 
 ## Exemplos
 
@@ -99,7 +102,7 @@ import polars as pl
 prof = pl.read_parquet(
     "lake/camara/deputados-profissoes/**/*.parquet", hive_partitioning=True
 )
-prof.filter(pl.col("codtipoprofissao") != "0").group_by("titulo").len().sort(
+prof.filter(pl.col("codigo_tipo_profissao") != "0").group_by("nome_profissao").len().sort(
     "len", descending=True
 ).head(10)
 ```

@@ -78,6 +78,18 @@ quantilica camara convert -i /data/camara -o /data/lake
 - O ano corrente e os arquivos únicos são baixados todo dia. Ano fechado com o mesmo tamanho na fonte só é conferido de novo a cada 30 dias.
 - O ritmo é de uma requisição por segundo por host, com pausa do host inteiro depois de um 429.
 
+## Parquet tipado e contrato de colunas
+
+O Parquet do lake é **tipado** e tem nomes descritivos em português (`idOrgao` → `codigo_orgao`, `votosSim` → `quantidade_votos_sim`, `vlrLiquido` → `valor_liquido`). Datas viram `date`, instantes viram `timestamp` (sem fuso, no horário de Brasília da fonte), contagens viram `int32`, valores em reais da cota viram `decimal` exato, e os indicadores `0`/`1` (aprovação da votação, proponente) viram lógicos. Códigos (inclusive os que só têm dígitos), endereços da API, nomes e textos livres continuam `string`.
+
+Cada dataset tem um contrato de colunas, um arquivo `contratos/<dataset_id>.columns.toml` empacotado com o fetcher. Ele é a fonte única de nomes e tipos: diz o nome da coluna no lake, o nome na fonte, o tipo, o formato da data, a descrição e a unidade que alimentam a documentação. O conversor o lê por `camara_fetcher.lake.contrato(dataset_id)` e o aplica na escrita do Parquet; o rodapé do arquivo registra `quantilica.schema_version`, `quantilica.contract.version` e a contagem de valores que viraram nulo por falha de conversão (`quantilica.cast_nulls`).
+
+- Uma coluna do CSV que o contrato não declara **faz a conversão do arquivo falhar**, com o nome da coluna na mensagem: declare-a no contrato (e suba `contract_version`) antes de reconverter.
+- Um valor que não converte para o tipo derruba o arquivo quando passa de 0,1% das linhas; abaixo disso vira nulo e é contado no rodapé.
+- Mudar o contrato (versão ou conteúdo) faz o próximo `convert` reconverter os arquivos, sem `--force`.
+- A coluna `ano` das proposições (o ano da proposição) chama-se `ano_proposicao`, porque `ano` é a partição. Na cota parlamentar o ano de competência é igual à partição e não é gravado dentro do Parquet.
+- Colunas que a fonte publica como texto livre continuam texto: `ano_inicio` e `ano_fim` das ocupações dos deputados (há valores como `1979e1983`). As datas dos órgãos (`2020-03-20T00:00:00`, sempre com a hora zerada) ficam como instante, porque o conversor não tem formato de data que aceite a hora.
+
 ## Dados pessoais
 
 Os arquivos trazem dados pessoais que a própria Câmara publica (CPF e nome civil de deputados, fornecedores pessoa física e passageiros na cota parlamentar). O pacote os espelha sem alterar; as páginas de cada dataset listam as colunas.

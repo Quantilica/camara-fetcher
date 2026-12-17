@@ -14,10 +14,10 @@ dataset:
   formato_bruto: "CSV UTF-8 com BOM, separador ponto e vírgula, todos os campos entre aspas, linhas terminadas em LF; textos longos têm quebra de linha dentro das aspas"
   lake: {estado: convertido, particoes: [ano], chave: [], colunas: 12}
   dados_pessoais:
-    - {coluna: deputado_nome, categoria: "nome parlamentar do deputado"}
+    - {coluna: nome_deputado, categoria: "nome parlamentar do deputado"}
     - {coluna: voto, categoria: "voto individual do parlamentar (registro público)"}
   eras: []
-  revisado_em: 2026-12-09
+  revisado_em: 2026-12-17
   versao_fetcher: 0.1.0
 ---
 
@@ -25,7 +25,7 @@ dataset:
 
 ## Resumo
 
-Voto de cada deputado nas votações nominais, a partir de 2001. Junta-se a `votacoes` por `idvotacao` = `id`.
+Voto de cada deputado nas votações nominais, a partir de 2001. Junta-se a `votacoes` por `codigo_votacao`.
 
 ## Ficha técnica
 
@@ -47,9 +47,9 @@ Voto de cada deputado nas votações nominais, a partir de 2001. Junta-se a `vot
 | Chave | — |
 | Colunas | 12 |
 | Unidades de medida | — |
-| Dados pessoais | `deputado_nome` (nome parlamentar do deputado); `voto` (voto individual do parlamentar (registro público)) |
+| Dados pessoais | `nome_deputado` (nome parlamentar do deputado); `voto` (voto individual do parlamentar (registro público)) |
 | Eras | nenhuma |
-| Revisado em | 2026-12-09 |
+| Revisado em | 2026-12-17 |
 | Versão do fetcher | 0.1.0 |
 
 ## Origem e coleta
@@ -68,28 +68,29 @@ Voto de cada deputado nas votações nominais, a partir de 2001. Junta-se a `vot
 
 ## Variáveis
 
-Todas as colunas ficam como texto no lake; o campo vazio vira nulo. A coluna "Na fonte" mostra o cabeçalho do CSV; o lake grava o nome em minúsculas e sem símbolos.
+Tabela derivada do contrato de colunas do fetcher: a coluna "Na fonte" mostra o cabeçalho do CSV e "Coluna no lake" o nome gravado no Parquet.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `idvotacao` | `idVotacao` | texto | Identificador da votação | texto; junta com `votacoes.id` | todo |
-| `urivotacao` | `uriVotacao` | texto | Endereço da API v2 da votação | URL | todo |
-| `datahoravoto` | `dataHoraVoto` | texto | Data e hora do voto do deputado | AAAA-MM-DDThh:mm:ss | todo |
-| `voto` | `voto` | texto | Voto do deputado | Sim, Não, Abstenção, Obstrução, Artigo 17; vazio em 384 linhas de 2012 | todo |
-| `deputado_id` | `deputado_id` | texto | Código do deputado | inteiro como texto | todo |
-| `deputado_uri` | `deputado_uri` | texto | Endereço da API v2 do deputado | URL | todo |
-| `deputado_nome` | `deputado_nome` | texto | Nome parlamentar do deputado | texto | todo |
-| `deputado_siglapartido` | `deputado_siglaPartido` | texto | Partido do deputado na data do voto | texto | todo |
-| `deputado_uripartido` | `deputado_uriPartido` | texto | Endereço da API v2 do partido | URL | todo |
-| `deputado_siglauf` | `deputado_siglaUf` | texto | UF do deputado | AC...TO | todo |
-| `deputado_idlegislatura` | `deputado_idLegislatura` | texto | Legislatura em que o deputado votou | inteiro como texto | todo |
-| `deputado_urlfoto` | `deputado_urlFoto` | texto | Endereço da foto do deputado | URL | todo |
-| `ano` | nome do arquivo | inteiro | Ano do arquivo; é a partição | AAAA | todo |
+| `codigo_votacao` | `idVotacao` | texto | Código da votação, no formato <proposição ou evento>-<sequência>. | — | — |
+| `url_api_votacao` | `uriVotacao` | texto | Endereço da API de dados abertos da Câmara (v2) da votação. | — | — |
+| `data_hora_voto` | `dataHoraVoto` | data e hora | Data e hora do voto, no horário de Brasília da fonte, sem conversão. | — | — |
+| `voto` | `voto` | texto | Voto do deputado: Sim, Não, Abstenção, Obstrução ou Artigo 17 (voto do presidente da sessão); vazio em parte das linhas. | — | — |
+| `codigo_deputado` | `deputado_id` | texto | Código do deputado na API da Câmara. | — | — |
+| `url_api_deputado` | `deputado_uri` | texto | Endereço da API de dados abertos da Câmara (v2) do deputado. | — | — |
+| `nome_deputado` | `deputado_nome` | texto | Nome parlamentar do deputado. | — | — |
+| `sigla_partido` | `deputado_siglaPartido` | texto | Sigla do partido do deputado na data da votação. | — | — |
+| `url_api_partido` | `deputado_uriPartido` | texto | Endereço da API do partido do deputado. | — | — |
+| `sigla_uf` | `deputado_siglaUf` | texto | Sigla da unidade da federação do deputado. | — | — |
+| `codigo_legislatura` | `deputado_idLegislatura` | texto | Número da legislatura em que o deputado votou. | — | — |
+| `url_foto_deputado` | `deputado_urlFoto` | texto | Endereço da foto do deputado. | — | — |
 
 ## No lake
 
 - Dataset `camara/votacoes-votos`, particionado por `ano`; um Parquet por arquivo bruto vigente.
-- Nenhuma coluna é descartada nem tipada: o DuckDB lê tudo como texto (`all_varchar`) e o campo vazio vira nulo. Os nomes saem normalizados (minúsculas, sem acento, `_` no lugar de símbolos).
+- O Parquet é tipado pelo contrato de colunas do fetcher (`contratos/votacoes-votos.columns.toml`), com nomes descritivos em português.
+- Colunas que não são texto: instantes sem fuso, no horário de Brasília da fonte (`timestamp`): `data_hora_voto`.
+- As demais colunas (códigos, endereços, nomes e textos livres) são `string`, sem tirar zeros à esquerda; o campo vazio vira nulo. Uma coluna nova na fonte faz a conversão do arquivo falhar até entrar no contrato.
 
 - O conversor lê só a versão vigente de cada arquivo (a de carimbo mais novo) e pula o que o lake já tem pelo sha256 do bruto.
 
@@ -99,6 +100,8 @@ Todas as colunas ficam como texto no lake; o campo vazio vira nulo. A coluna "Na
 - **`Artigo 17`** é o voto do presidente da sessão (art. 17 do Regimento), que só vota em casos específicos; não o conte como `Sim`.
 - O partido e a UF são os do momento da votação, não os atuais do deputado.
 - Conferido em 2026-12-09 com o fetcher 0.1.0, no arquivo 2012 (22.729 linhas, lake = bruto).
+- **Tipos e falhas.** O Parquet é tipado (veja a tabela Variáveis). Um valor fora do formato do contrato derruba a conversão do arquivo quando passa de 0,1% das linhas; abaixo disso vira nulo e a contagem fica no rodapé do Parquet (`quantilica.cast_nulls`).
+- Conversão tipada conferida em 2026-12-17 contra os arquivos reais da fonte (9 arquivos anuais, de 2001 a 2026): nenhum valor falhou no cast.
 
 ## Exemplos
 
@@ -110,7 +113,7 @@ votos = pl.scan_parquet(
 )
 por_partido = (
     votos.filter(pl.col("ano") == 2024)
-    .group_by("deputado_siglapartido", "voto")
+    .group_by("sigla_partido", "voto")
     .agg(pl.len().alias("votos"))
     .sort("votos", descending=True)
     .collect()

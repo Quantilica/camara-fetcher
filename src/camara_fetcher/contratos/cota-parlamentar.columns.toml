@@ -11,13 +11,13 @@ colunas_extras = "erro"
 nome = "nome_parlamentar"
 nome_na_fonte = ["txNomeParlamentar"]
 tipo = "string"
-descricao = "Nome parlamentar do deputado que fez a despesa."
+descricao = "Nome parlamentar do deputado que fez a despesa; também traz a liderança (por exemplo LID.GOV-CD), que usa a cota sem partido nem CPF."
 
 [[coluna]]
 nome = "cpf"
 nome_na_fonte = ["cpf"]
 tipo = "string"
-descricao = "CPF do deputado, como a fonte publica (vazio em todos os registros observados)."
+descricao = "CPF do deputado, 11 dígitos sem pontuação, como a fonte publicou até 2026-12-09; a versão de 2026-12-17 vem vazia em todas as linhas e versões anteriores do arquivo ficam no bruto."
 
 [[coluna]]
 nome = "codigo_deputado"
@@ -43,7 +43,7 @@ descricao = "Ano de início da legislatura do mandato (por exemplo 2023 para a 5
 nome = "sigla_uf"
 nome_na_fonte = ["sgUF"]
 tipo = "string"
-descricao = "Sigla da unidade da federação do deputado."
+descricao = "Sigla da unidade da federação do deputado; NA para a liderança."
 
 [[coluna]]
 nome = "sigla_partido"
@@ -92,7 +92,7 @@ descricao = "Nome do fornecedor, como informado na prestação de contas."
 nome = "cnpj_cpf_fornecedor"
 nome_na_fonte = ["txtCNPJCPF"]
 tipo = "string"
-descricao = "CNPJ ou CPF do fornecedor, como a fonte publica (com a pontuação da fonte, sem máscara de ocultação)."
+descricao = "CNPJ do fornecedor ou, se pessoa física, o CPF, como a fonte publica: o CNPJ no formato 999.999.999/9999-9 e o CPF como 999.999.999/99  - (com dois espaços). Mistura os dois; separe pelo padrão antes de juntar com cadastros."
 
 [[coluna]]
 nome = "numero_documento"
@@ -104,7 +104,7 @@ descricao = "Número do documento fiscal, texto livre (inclui S/N e variações)
 nome = "codigo_tipo_documento"
 nome_na_fonte = ["indTipoDocumento"]
 tipo = "string"
-descricao = "Código do tipo de documento fiscal (a fonte distingue, por exemplo, nota fiscal, recibo e despesa no exterior)."
+descricao = "Código do tipo de documento fiscal: 0 nota fiscal, 1 recibo, 2 despesa no exterior, 3 e 4 outros (segundo a Câmara)."
 
 [[coluna]]
 nome = "data_hora_emissao"
@@ -119,7 +119,7 @@ nome_na_fonte = ["vlrDocumento"]
 tipo = "decimal(18,6)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Valor do documento, em reais. Tem duas casas decimais, exceto em parte das linhas de 2013 a 2015, que trazem até seis casas (valores convertidos de outra moeda)."
+descricao = "Valor do documento, em reais; negativo em estornos. Tem duas casas decimais, exceto em parte das linhas de 2013 a 2015, que trazem até seis (por exemplo 49.2888)."
 
 [[coluna]]
 nome = "valor_glosa"
@@ -135,12 +135,13 @@ nome_na_fonte = ["vlrLiquido"]
 tipo = "decimal(18,2)"
 separador_decimal = "."
 unidade = "R$"
-descricao = "Valor líquido da despesa (documento menos glosa), em reais."
+descricao = "Valor líquido reembolsado (documento menos glosa), em reais; negativo em estornos."
 
 [[coluna]]
 nome = "mes"
 nome_na_fonte = ["numMes"]
 tipo = "int32"
+unidade = "mês"
 descricao = "Mês de competência da despesa (1 a 12)."
 
 [[coluna]]
@@ -154,6 +155,7 @@ descricao = "Ano de competência da despesa; é o mesmo valor da partição ano 
 nome = "numero_parcela"
 nome_na_fonte = ["numParcela"]
 tipo = "int32"
+unidade = "parcela"
 descricao = "Número da parcela do documento (0 quando não é parcelado)."
 
 [[coluna]]
@@ -166,7 +168,7 @@ descricao = "Nome do passageiro, nas despesas de passagem aérea; vários nomes 
 nome = "trecho"
 nome_na_fonte = ["txtTrecho"]
 tipo = "string"
-descricao = "Trecho da viagem (origem e destino), nas despesas de passagem aérea."
+descricao = "Trecho da viagem, nas despesas de passagem aérea (siglas de aeroportos, por exemplo FOR/ BSB)."
 
 [[coluna]]
 nome = "codigo_lote"

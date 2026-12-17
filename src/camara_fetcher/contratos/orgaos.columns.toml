@@ -43,13 +43,13 @@ descricao = "Nome do órgão como é publicado nos documentos oficiais."
 nome = "codigo_tipo_orgao"
 nome_na_fonte = ["codTipoOrgao"]
 tipo = "string"
-descricao = "Código do tipo de órgão."
+descricao = "Código do tipo de órgão na tabela da Câmara (21 tipos)."
 
 [[coluna]]
 nome = "descricao_tipo_orgao"
 nome_na_fonte = ["tipoOrgao"]
 tipo = "string"
-descricao = "Descrição do tipo de órgão (por exemplo Comissão Especial, Comissão Mista)."
+descricao = "Descrição do tipo de órgão: comissão permanente, comissão especial, comissão parlamentar de inquérito, plenário etc."
 
 [[coluna]]
 nome = "data_hora_inicio"
@@ -83,7 +83,7 @@ descricao = "Data de fim originalmente prevista para o órgão; a fonte publica 
 nome = "codigo_situacao"
 nome_na_fonte = ["codSituacao"]
 tipo = "string"
-descricao = "Código da situação do órgão."
+descricao = "Código da situação do órgão (1 a 9); vazio em parte das linhas."
 
 [[coluna]]
 nome = "descricao_situacao"

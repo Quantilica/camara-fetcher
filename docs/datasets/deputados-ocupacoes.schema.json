@@ -1,74 +1,58 @@
 {
   "fonte": "camara",
   "dataset": "deputados-ocupacoes",
-  "gerado_em": "2026-12-09T08:09:12+00:00",
+  "gerado_em": "2026-12-17T10:37:21+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "id",
+      "nome": "codigo_deputado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "uri",
+      "nome": "url_api_deputado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "titulo",
+      "nome": "titulo_ocupacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "entidade",
+      "nome": "nome_entidade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "entidadeuf",
+      "nome": "sigla_uf_entidade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "entidadepais",
+      "nome": "nome_pais_entidade",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "anoinicio",
+      "nome": "ano_inicio",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "anofim",
+      "nome": "ano_fim",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     }
   ],
   "arquivos": 1

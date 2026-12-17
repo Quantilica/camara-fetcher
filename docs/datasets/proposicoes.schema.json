@@ -1,259 +1,197 @@
 {
   "fonte": "camara",
   "dataset": "proposicoes",
-  "gerado_em": "2026-12-09T08:09:12+00:00",
+  "gerado_em": "2026-12-17T10:37:21+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "id",
+      "nome": "codigo_proposicao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "uri",
+      "nome": "url_api",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "siglatipo",
+      "nome": "sigla_tipo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "numero",
+      "nome": "numero_proposicao",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+        "int32"
+      ]
     },
     {
-      "nome": "ano_dado",
+      "nome": "ano_proposicao",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+        "int32"
+      ]
     },
     {
-      "nome": "codtipo",
+      "nome": "codigo_tipo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "descricaotipo",
+      "nome": "descricao_tipo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      ]
     },
     {
       "nome": "ementa",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "ementadetalhada",
+      "nome": "ementa_detalhada",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "keywords",
+      "nome": "palavras_chave",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "dataapresentacao",
+      "nome": "data_hora_apresentacao",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+        "timestamp[us]"
+      ]
     },
     {
-      "nome": "uriorgaonumerador",
+      "nome": "url_api_orgao_numerador",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "uripropanterior",
+      "nome": "url_api_proposicao_anterior",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "uripropprincipal",
+      "nome": "url_api_proposicao_principal",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "uripropposterior",
+      "nome": "url_api_proposicao_posterior",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "urlinteiroteor",
+      "nome": "url_inteiro_teor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "urnfinal",
+      "nome": "urn_final",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "ultimostatus_datahora",
+      "nome": "data_hora_ultimo_status",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+        "timestamp[us]"
+      ]
     },
     {
-      "nome": "ultimostatus_sequencia",
+      "nome": "sequencia_ultimo_status",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+        "int32"
+      ]
     },
     {
-      "nome": "ultimostatus_urirelator",
+      "nome": "url_api_relator_ultimo_status",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "ultimostatus_idorgao",
+      "nome": "codigo_orgao_ultimo_status",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "ultimostatus_siglaorgao",
+      "nome": "sigla_orgao_ultimo_status",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "ultimostatus_uriorgao",
+      "nome": "url_api_orgao_ultimo_status",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "ultimostatus_regime",
+      "nome": "regime_ultimo_status",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "ultimostatus_descricaotramitacao",
+      "nome": "descricao_tramitacao_ultimo_status",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "ultimostatus_idtipotramitacao",
+      "nome": "codigo_tipo_tramitacao_ultimo_status",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "ultimostatus_descricaosituacao",
+      "nome": "descricao_situacao_ultimo_status",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "ultimostatus_idsituacao",
+      "nome": "codigo_situacao_ultimo_status",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "ultimostatus_despacho",
+      "nome": "despacho_ultimo_status",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "ultimostatus_apreciacao",
+      "nome": "apreciacao_ultimo_status",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "ultimostatus_url",
+      "nome": "url_ultimo_status",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      ]
     }
   ],
-  "arquivos": 1
+  "arquivos": 2
 }

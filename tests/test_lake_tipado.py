@@ -117,8 +117,8 @@ def test_definicao_nomes_e_descricoes(dataset_id: str) -> None:
         assert f.tipo in ARROW, f"{dataset_id}.{f.name}: {f.tipo}"
         if f.tipo.startswith("decimal"):
             assert f.separador_decimal == "." and f.unidade == "R$"
-        if f.tipo == "int32" and f.name.startswith("quantidade_"):
-            assert f.unidade
+        if f.tipo == "int32" or f.tipo.startswith("decimal"):
+            assert f.unidade, f"{dataset_id}.{f.name} sem unidade"
 
 
 @pytest.mark.parametrize("dataset_id", DATASETS)

@@ -15,7 +15,7 @@ dataset:
   lake: {estado: convertido, particoes: [ano], chave: [], colunas: 7}
   dados_pessoais: nenhum
   eras: []
-  revisado_em: 2026-12-09
+  revisado_em: 2026-12-17
   versao_fetcher: 0.1.0
 ---
 
@@ -47,7 +47,7 @@ Como cada bancada orientou o voto em cada votação nominal do Plenário, desde 
 | Unidades de medida | — |
 | Dados pessoais | nenhum |
 | Eras | nenhuma |
-| Revisado em | 2026-12-09 |
+| Revisado em | 2026-12-17 |
 | Versão do fetcher | 0.1.0 |
 
 ## Origem e coleta
@@ -66,31 +66,33 @@ Como cada bancada orientou o voto em cada votação nominal do Plenário, desde 
 
 ## Variáveis
 
-Todas as colunas ficam como texto no lake; o campo vazio vira nulo. A coluna "Na fonte" mostra o cabeçalho do CSV; o lake grava o nome em minúsculas e sem símbolos.
+Tabela derivada do contrato de colunas do fetcher: a coluna "Na fonte" mostra o cabeçalho do CSV e "Coluna no lake" o nome gravado no Parquet.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `idvotacao` | `idVotacao` | texto | Identificador da votação | texto; junta com `votacoes.id` | todo |
-| `urivotacao` | `uriVotacao` | texto | Endereço da API v2 da votação | URL | todo |
-| `siglaorgao` | `siglaOrgao` | texto | Sigla do órgão da votação | texto | todo |
-| `descricao` | `descricao` | texto | Descrição da votação | texto livre | todo |
-| `siglabancada` | `siglaBancada` | texto | Sigla da bancada, bloco ou governo que orientou | texto (ex.: `Fdr PT-PCdoB-PV`, `Bl UniPpFdrPsdbCid...`) | todo |
-| `uribancada` | `uriBancada` | texto | Endereço do partido da bancada, quando é um partido só | URL | todo |
-| `orientacao` | `orientacao` | texto | Orientação dada | Sim, Não, Obstrução, Liberado | todo |
-| `ano` | nome do arquivo | inteiro | Ano do arquivo; é a partição | AAAA | todo |
+| `codigo_votacao` | `idVotacao` | texto | Código da votação, no formato <proposição ou evento>-<sequência>. | — | — |
+| `url_api_votacao` | `uriVotacao` | texto | Endereço da API de dados abertos da Câmara (v2) da votação. | — | — |
+| `sigla_orgao` | `siglaOrgao` | texto | Sigla do órgão em que houve a votação. | — | — |
+| `descricao_resultado` | `descricao` | texto | Descrição do resultado da votação. | — | — |
+| `sigla_bancada` | `siglaBancada` | texto | Sigla da bancada (partido, bloco, governo, maioria, minoria etc.) que orientou o voto. | — | — |
+| `url_api_bancada` | `uriBancada` | texto | Endereço da API da bancada, quando é um partido ou bloco cadastrado. | — | — |
+| `orientacao` | `orientacao` | texto | Orientação da bancada: Sim, Não, Liberado, Obstrução etc. | — | — |
 
 ## No lake
 
 - Dataset `camara/votacoes-orientacoes`, particionado por `ano`; um Parquet por arquivo bruto vigente.
-- Nenhuma coluna é descartada nem tipada: o DuckDB lê tudo como texto (`all_varchar`) e o campo vazio vira nulo. Os nomes saem normalizados (minúsculas, sem acento, `_` no lugar de símbolos).
+- O Parquet é tipado pelo contrato de colunas do fetcher (`contratos/votacoes-orientacoes.columns.toml`), com nomes descritivos em português.
+- As demais colunas (códigos, endereços, nomes e textos livres) são `string`, sem tirar zeros à esquerda; o campo vazio vira nulo. Uma coluna nova na fonte faz a conversão do arquivo falhar até entrar no contrato.
 
 - O conversor lê só a versão vigente de cada arquivo (a de carimbo mais novo) e pula o que o lake já tem pelo sha256 do bruto.
 
 ## Cuidados de uso
 
-- **`siglabancada` mistura partidos, blocos e governo** (`Bl UniPpFdrPsdbCid...`, `Fdr PT-PCdoB-PV`); a composição de cada bloco muda de ano a ano e não vem na tabela.
-- `uribancada` só existe quando a bancada é um partido (237 linhas vazias em 1.057 em 2012).
+- **`sigla_bancada` mistura partidos, blocos e governo** (`Bl UniPpFdrPsdbCid...`, `Fdr PT-PCdoB-PV`); a composição de cada bloco muda de ano a ano e não vem na tabela.
+- `url_api_bancada` só existe quando a bancada é um partido (237 linhas vazias em 1.057 em 2012).
 - Conferido em 2026-12-09 com o fetcher 0.1.0, no arquivo 2012 (1.057 linhas, lake = bruto).
+- **Tipos e falhas.** O Parquet é tipado (veja a tabela Variáveis). Um valor fora do formato do contrato derruba a conversão do arquivo quando passa de 0,1% das linhas; abaixo disso vira nulo e a contagem fica no rodapé do Parquet (`quantilica.cast_nulls`).
+- Conversão tipada conferida em 2026-12-17 contra os arquivos reais da fonte (24 arquivos anuais, de 2003 a 2026): nenhum valor falhou no cast.
 
 ## Exemplos
 
@@ -102,7 +104,7 @@ ori = pl.scan_parquet(
 )
 obstrucao = (
     ori.filter((pl.col("ano") == 2024) & (pl.col("orientacao") == "Obstrução"))
-    .group_by("siglabancada")
+    .group_by("sigla_bancada")
     .agg(pl.len().alias("votacoes"))
     .sort("votacoes", descending=True)
     .collect()

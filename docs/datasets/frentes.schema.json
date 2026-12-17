@@ -1,170 +1,130 @@
 {
   "fonte": "camara",
   "dataset": "frentes",
-  "gerado_em": "2026-12-09T08:09:12+00:00",
+  "gerado_em": "2026-12-17T10:37:21+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "id",
+      "nome": "codigo_frente",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "uri",
+      "nome": "url_api",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "titulo",
+      "nome": "nome_frente",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "datacriacao",
+      "nome": "data_criacao",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "idlegislatura",
+      "nome": "codigo_legislatura",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "telefone",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "email",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "keywords",
+      "nome": "palavras_chave",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "idsituacao",
+      "nome": "codigo_situacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "situacao",
+      "nome": "descricao_situacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "urlwebsite",
+      "nome": "url_website",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "urldocumento",
+      "nome": "url_documento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "coordenador_id",
+      "nome": "codigo_deputado_coordenador",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "coordenador_uri",
+      "nome": "url_api_coordenador",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "coordenador_nome",
+      "nome": "nome_coordenador",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "coordenador_siglapartido",
+      "nome": "sigla_partido_coordenador",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "coordenador_uripartido",
+      "nome": "url_api_partido_coordenador",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "coordenador_siglauf",
+      "nome": "sigla_uf_coordenador",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "coordenador_idlegislatura",
+      "nome": "codigo_legislatura_coordenador",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "coordenador_urlfoto",
+      "nome": "url_foto_coordenador",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     }
   ],
   "arquivos": 1

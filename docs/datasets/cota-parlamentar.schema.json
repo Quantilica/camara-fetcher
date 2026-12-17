@@ -1,267 +1,197 @@
 {
   "fonte": "camara",
   "dataset": "cota-parlamentar",
-  "gerado_em": "2026-12-09T08:09:12+00:00",
+  "gerado_em": "2026-12-17T10:37:21+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "txnomeparlamentar",
+      "nome": "nome_parlamentar",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+      ]
     },
     {
       "nome": "cpf",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+      ]
     },
     {
-      "nome": "idecadastro",
+      "nome": "codigo_deputado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+      ]
     },
     {
-      "nome": "nucarteiraparlamentar",
+      "nome": "codigo_carteira_parlamentar",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+      ]
     },
     {
-      "nome": "nulegislatura",
+      "nome": "ano_inicio_legislatura",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+        "int32"
+      ]
     },
     {
-      "nome": "sguf",
+      "nome": "sigla_uf",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+      ]
     },
     {
-      "nome": "sgpartido",
+      "nome": "sigla_partido",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+      ]
     },
     {
-      "nome": "codlegislatura",
+      "nome": "codigo_legislatura",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+      ]
     },
     {
-      "nome": "numsubcota",
+      "nome": "codigo_subcota",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+      ]
     },
     {
-      "nome": "txtdescricao",
+      "nome": "descricao_subcota",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+      ]
     },
     {
-      "nome": "numespecificacaosubcota",
+      "nome": "codigo_especificacao_subcota",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+      ]
     },
     {
-      "nome": "txtdescricaoespecificacao",
+      "nome": "descricao_especificacao_subcota",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+      ]
     },
     {
-      "nome": "txtfornecedor",
+      "nome": "nome_fornecedor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+      ]
     },
     {
-      "nome": "txtcnpjcpf",
+      "nome": "cnpj_cpf_fornecedor",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+      ]
     },
     {
-      "nome": "txtnumero",
+      "nome": "numero_documento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+      ]
     },
     {
-      "nome": "indtipodocumento",
+      "nome": "codigo_tipo_documento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+      ]
     },
     {
-      "nome": "datemissao",
+      "nome": "data_hora_emissao",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+        "timestamp[us]"
+      ]
     },
     {
-      "nome": "vlrdocumento",
+      "nome": "valor_documento",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+        "decimal128(18, 6)"
+      ]
     },
     {
-      "nome": "vlrglosa",
+      "nome": "valor_glosa",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+        "decimal128(18, 2)"
+      ]
     },
     {
-      "nome": "vlrliquido",
+      "nome": "valor_liquido",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+        "decimal128(18, 2)"
+      ]
     },
     {
-      "nome": "nummes",
+      "nome": "mes",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+        "int32"
+      ]
     },
     {
-      "nome": "numano",
+      "nome": "numero_parcela",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+        "int32"
+      ]
     },
     {
-      "nome": "numparcela",
+      "nome": "nome_passageiro",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+      ]
     },
     {
-      "nome": "txtpassageiro",
+      "nome": "trecho",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+      ]
     },
     {
-      "nome": "txttrecho",
+      "nome": "codigo_lote",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+      ]
     },
     {
-      "nome": "numlote",
+      "nome": "codigo_ressarcimento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+      ]
     },
     {
-      "nome": "numressarcimento",
+      "nome": "data_hora_pagamento_restituicao",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+        "timestamp[us]"
+      ]
     },
     {
-      "nome": "datpagamentorestituicao",
+      "nome": "valor_restituicao",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+        "decimal128(18, 2)"
+      ]
     },
     {
-      "nome": "vlrrestituicao",
+      "nome": "codigo_deputado_cota",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+      ]
     },
     {
-      "nome": "nudeputadoid",
+      "nome": "codigo_documento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+      ]
     },
     {
-      "nome": "idedocumento",
+      "nome": "url_documento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
-    },
-    {
-      "nome": "urldocumento",
-      "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2022",
-      "periodo_fim": "2022"
+      ]
     }
   ],
-  "arquivos": 1
+  "arquivos": 3
 }

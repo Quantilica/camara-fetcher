@@ -12,10 +12,12 @@ dataset:
   unidade: "uma legislatura"
   granularidade: {espacial: "nacional", temporal: "legislatura"}
   formato_bruto: "CSV UTF-8 com BOM, separador ponto e vírgula, todos os campos entre aspas, linhas terminadas em LF; textos longos têm quebra de linha dentro das aspas"
-  lake: {estado: convertido, particoes: [ano], chave: [idlegislatura], colunas: 5}
+  lake: {estado: convertido, particoes: [ano], chave: [codigo_legislatura], colunas: 5}
+  unidades_de_medida:
+    ano_eleicao: "ano"
   dados_pessoais: nenhum
   eras: []
-  revisado_em: 2026-12-09
+  revisado_em: 2026-12-17
   versao_fetcher: 0.1.0
 ---
 
@@ -42,12 +44,12 @@ As 58 legislaturas, da primeira (1826) à 58ª (2027-2031), já cadastrada em 20
 | Formato bruto | CSV UTF-8 com BOM, separador ponto e vírgula, todos os campos entre aspas, linhas terminadas em LF; textos longos têm quebra de linha dentro das aspas |
 | Estado no lake | convertido |
 | Partições | `ano` |
-| Chave | `idlegislatura` |
+| Chave | `codigo_legislatura` |
 | Colunas | 5 |
-| Unidades de medida | — |
+| Unidades de medida | `ano_eleicao`: ano |
 | Dados pessoais | nenhum |
 | Eras | nenhuma |
-| Revisado em | 2026-12-09 |
+| Revisado em | 2026-12-17 |
 | Versão do fetcher | 0.1.0 |
 
 ## Origem e coleta
@@ -60,34 +62,37 @@ As 58 legislaturas, da primeira (1826) à 58ª (2027-2031), já cadastrada em 20
 ## Conteúdo
 
 - 58 linhas em 2026-12-09.
-- `uri` vem com `%s` antes do número (`.../legislaturas/%s58`), defeito da fonte.
+- `url_api` vem com `%s` antes do número (`.../legislaturas/%s58`), defeito da fonte.
 - Cabeçalho idêntico em todos os anos amostrados (sem quebra de layout conferida em 2026-12-09).
 
 ## Variáveis
 
-Todas as colunas ficam como texto no lake; o campo vazio vira nulo. A coluna "Na fonte" mostra o cabeçalho do CSV; o lake grava o nome em minúsculas e sem símbolos.
+Tabela derivada do contrato de colunas do fetcher: a coluna "Na fonte" mostra o cabeçalho do CSV e "Coluna no lake" o nome gravado no Parquet.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `idlegislatura` | `idLegislatura` | texto | Número da legislatura | inteiro como texto (1 a 58) | todo |
-| `uri` | `uri` | texto | Endereço da API v2 da legislatura; vem com `%s` antes do número (erro da fonte) | URL com defeito | todo |
-| `datainicio` | `dataInicio` | texto | Início da legislatura | AAAA-MM-DD | todo |
-| `datafim` | `dataFim` | texto | Fim da legislatura | AAAA-MM-DD | todo |
-| `anoeleicao` | `anoEleicao` | texto | Ano da eleição que a formou | AAAA | todo |
-| `ano` | carimbo do nome do arquivo | inteiro | Ano da versão vigente do arquivo (`@AAAAMMDD`); é a partição | AAAA | todo |
+| `codigo_legislatura` | `idLegislatura` | texto | Número da legislatura (1 a 58), como a Câmara o publica. | — | — |
+| `url_api` | `uri` | texto | Endereço da API de dados abertos da Câmara (v2) desta legislatura; vem com %s antes do número (defeito da fonte), então não serve como endereço; use codigo_legislatura. | — | — |
+| `data_inicio` | `dataInicio` | data | Data de início da legislatura. | — | — |
+| `data_fim` | `dataFim` | data | Data de fim da legislatura. | — | — |
+| `ano_eleicao` | `anoEleicao` | inteiro | Ano da eleição que elegeu os deputados da legislatura. | ano | — |
 
 ## No lake
 
 - Dataset `camara/legislaturas`, particionado por `ano`; um Parquet por arquivo bruto vigente.
-- Nenhuma coluna é descartada nem tipada: o DuckDB lê tudo como texto (`all_varchar`) e o campo vazio vira nulo. Os nomes saem normalizados (minúsculas, sem acento, `_` no lugar de símbolos).
+- O Parquet é tipado pelo contrato de colunas do fetcher (`contratos/legislaturas.columns.toml`), com nomes descritivos em português.
+- Colunas que não são texto: datas (`date`): `data_inicio`, `data_fim`; inteiros (`int32`): `ano_eleicao`.
+- As demais colunas (códigos, endereços, nomes e textos livres) são `string`, sem tirar zeros à esquerda; o campo vazio vira nulo. Uma coluna nova na fonte faz a conversão do arquivo falhar até entrar no contrato.
 - Arquivo único: `ano` é o ano do carimbo `@AAAAMMDD` da versão vigente.
 - O conversor lê só a versão vigente de cada arquivo (a de carimbo mais novo) e pula o que o lake já tem pelo sha256 do bruto.
 
 ## Cuidados de uso
 
-- **`uri` está quebrada** (`%s` antes do número); use `idlegislatura`.
+- **`url_api` está quebrada** (`%s` antes do número); use `codigo_legislatura`.
 - A legislatura seguinte entra na tabela antes de começar (a 58ª, em 2027-02-01, já existe).
 - Conferido em 2026-12-09 com o fetcher 0.1.0 (58 linhas, lake = bruto).
+- **Tipos e falhas.** O Parquet é tipado (veja a tabela Variáveis). Um valor fora do formato do contrato derruba a conversão do arquivo quando passa de 0,1% das linhas; abaixo disso vira nulo e a contagem fica no rodapé do Parquet (`quantilica.cast_nulls`).
+- Conversão tipada conferida em 2026-12-17 contra os arquivos reais da fonte (o arquivo único vigente da fonte, lido por inteiro): nenhum valor falhou no cast.
 
 ## Exemplos
 
@@ -95,7 +100,7 @@ Todas as colunas ficam como texto no lake; o campo vazio vira nulo. A coluna "Na
 import polars as pl
 
 leg = pl.read_parquet("lake/camara/legislaturas/**/*.parquet", hive_partitioning=True)
-leg.sort("datainicio").tail(3)
+leg.sort("data_inicio").tail(3)
 ```
 
 ## Referências

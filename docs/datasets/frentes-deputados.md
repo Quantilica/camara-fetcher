@@ -14,10 +14,10 @@ dataset:
   formato_bruto: "CSV UTF-8 com BOM, separador ponto e vírgula, todos os campos entre aspas, linhas terminadas em LF; textos longos têm quebra de linha dentro das aspas"
   lake: {estado: convertido, particoes: [ano], chave: [], colunas: 14}
   dados_pessoais:
-    - {coluna: deputado_nome, categoria: "nome parlamentar do membro"}
-    - {coluna: deputado_id, categoria: "código do deputado membro"}
+    - {coluna: nome_deputado, categoria: "nome parlamentar do membro"}
+    - {coluna: codigo_deputado, categoria: "código do deputado membro"}
   eras: []
-  revisado_em: 2026-12-09
+  revisado_em: 2026-12-17
   versao_fetcher: 0.1.0
 ---
 
@@ -25,7 +25,7 @@ dataset:
 
 ## Resumo
 
-Quem participa de cada frente parlamentar (arquivo de cerca de 98 MB). Junta-se a `frentes` por `id`.
+Quem participa de cada frente parlamentar (arquivo de cerca de 98 MB). Junta-se a `frentes` por `codigo_frente`.
 
 ## Ficha técnica
 
@@ -47,9 +47,9 @@ Quem participa de cada frente parlamentar (arquivo de cerca de 98 MB). Junta-se 
 | Chave | — |
 | Colunas | 14 |
 | Unidades de medida | — |
-| Dados pessoais | `deputado_nome` (nome parlamentar do membro); `deputado_id` (código do deputado membro) |
+| Dados pessoais | `nome_deputado` (nome parlamentar do membro); `codigo_deputado` (código do deputado membro) |
 | Eras | nenhuma |
-| Revisado em | 2026-12-09 |
+| Revisado em | 2026-12-17 |
 | Versão do fetcher | 0.1.0 |
 
 ## Origem e coleta
@@ -61,44 +61,47 @@ Quem participa de cada frente parlamentar (arquivo de cerca de 98 MB). Junta-se 
 
 ## Conteúdo
 
-- Arquivo único de 98 MB em 2026-12-09. A conferência de colunas e do lake usou os primeiros 6 MB (15.918 linhas); as contagens totais não foram medidas.
-- `datainicio` e `datafim` vêm vazias nas linhas conferidas.
+- Arquivo único de 98 MB: 260.558 linhas, 1.225 frentes e 1.478 deputados em 2026-12-17. A conferência de 2026-12-09 usou só os primeiros 6 MB (15.918 linhas); a conversão tipada de 2026-12-17 leu o arquivo inteiro.
+- `data_inicio` e `data_fim` vêm vazias em todas as linhas (conferido em 2026-12-17).
 - Cabeçalho idêntico em todos os anos amostrados (sem quebra de layout conferida em 2026-12-09).
 
 ## Variáveis
 
-Todas as colunas ficam como texto no lake; o campo vazio vira nulo. A coluna "Na fonte" mostra o cabeçalho do CSV; o lake grava o nome em minúsculas e sem símbolos.
+Tabela derivada do contrato de colunas do fetcher: a coluna "Na fonte" mostra o cabeçalho do CSV e "Coluna no lake" o nome gravado no Parquet.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `id` | `id` | texto | Código da frente parlamentar | inteiro como texto; junta com `frentes.id` | todo |
-| `uri` | `uri` | texto | Endereço da API v2 do recurso (uma linha por recurso; estável) | URL | todo |
-| `titulo` | `titulo` | texto | Título da frente | texto | todo |
-| `deputado_id` | `deputado_.id` | texto | Código do deputado membro | inteiro como texto | todo |
-| `deputado_uri` | `deputado_.uri` | texto | Endereço da API v2 do deputado | URL | todo |
-| `deputado_uripartido` | `deputado_.uriPartido` | texto | Endereço do partido do deputado | URL | todo |
-| `deputado_nome` | `deputado_.nome` | texto | Nome parlamentar do membro | texto | todo |
-| `deputado_siglauf` | `deputado_.siglaUf` | texto | UF do membro | AC...TO | todo |
-| `deputado_idlegislatura` | `deputado_.idLegislatura` | texto | Legislatura do membro | inteiro como texto | todo |
-| `deputado_urlfoto` | `deputado_.urlFoto` | texto | Foto do membro | URL | todo |
-| `deputado_codtitulo` | `deputado_.codTitulo` | texto | Código do título do membro na frente | inteiro como texto | todo |
-| `deputado_titulo` | `deputado_.titulo` | texto | Título do membro na frente (Coordenador, Membro...) | texto | todo |
-| `datainicio` | `dataInicio` | texto | Data de entrada do membro na frente | AAAA-MM-DD; vazia nas linhas conferidas | todo |
-| `datafim` | `dataFim` | texto | Data de saída do membro | AAAA-MM-DD; vazia nas linhas conferidas | todo |
-| `ano` | carimbo do nome do arquivo | inteiro | Ano da versão vigente do arquivo (`@AAAAMMDD`); é a partição | AAAA | todo |
+| `codigo_frente` | `id` | texto | Código da frente parlamentar na API da Câmara; junta com codigo_frente de frentes. | — | — |
+| `url_api_frente` | `uri` | texto | Endereço da API de dados abertos da Câmara (v2) da frente. | — | — |
+| `nome_frente` | `titulo` | texto | Nome da frente parlamentar. | — | — |
+| `codigo_deputado` | `deputado_.id` | texto | Código do deputado membro da frente na API da Câmara. | — | — |
+| `url_api_deputado` | `deputado_.uri` | texto | Endereço da API de dados abertos da Câmara (v2) do deputado. | — | — |
+| `url_api_partido` | `deputado_.uriPartido` | texto | Endereço da API de dados abertos da Câmara (v2) do partido do deputado. | — | — |
+| `nome_deputado` | `deputado_.nome` | texto | Nome parlamentar do deputado. | — | — |
+| `sigla_uf` | `deputado_.siglaUf` | texto | Sigla da unidade da federação do deputado. | — | — |
+| `codigo_legislatura` | `deputado_.idLegislatura` | texto | Número da legislatura a que se refere a participação do deputado. | — | — |
+| `url_foto_deputado` | `deputado_.urlFoto` | texto | Endereço da foto do deputado. | — | — |
+| `codigo_cargo` | `deputado_.codTitulo` | texto | Código do papel do deputado na frente (por exemplo 1004 para membro e 14 para coordenador). | — | — |
+| `descricao_cargo` | `deputado_.titulo` | texto | Papel do deputado na frente (Membro ou Coordenador; a fonte traz também a grafia Coordernador). | — | — |
+| `data_inicio` | `dataInicio` | data | Data de início da participação do deputado na frente; vazia em todos os registros observados. | — | — |
+| `data_fim` | `dataFim` | data | Data de fim da participação do deputado na frente; vazia em todos os registros observados. | — | — |
 
 ## No lake
 
 - Dataset `camara/frentes-deputados`, particionado por `ano`; um Parquet por arquivo bruto vigente.
-- Nenhuma coluna é descartada nem tipada: o DuckDB lê tudo como texto (`all_varchar`) e o campo vazio vira nulo. Os nomes saem normalizados (minúsculas, sem acento, `_` no lugar de símbolos).
-- Arquivo único: `ano` é o ano do carimbo `@AAAAMMDD` da versão vigente. As colunas `deputado_.id`, `deputado_.uri`... da fonte (com ponto) viram `deputado_id`, `deputado_uri`...
+- O Parquet é tipado pelo contrato de colunas do fetcher (`contratos/frentes-deputados.columns.toml`), com nomes descritivos em português.
+- Colunas que não são texto: datas (`date`): `data_inicio`, `data_fim`.
+- As demais colunas (códigos, endereços, nomes e textos livres) são `string`, sem tirar zeros à esquerda; o campo vazio vira nulo. Uma coluna nova na fonte faz a conversão do arquivo falhar até entrar no contrato.
+- Arquivo único: `ano` é o ano do carimbo `@AAAAMMDD` da versão vigente. As colunas `deputado_.id`, `deputado_.uri`... da fonte (com ponto) viram `codigo_deputado`, `url_api_deputado`...
 - O conversor lê só a versão vigente de cada arquivo (a de carimbo mais novo) e pula o que o lake já tem pelo sha256 do bruto.
 
 ## Cuidados de uso
 
-- **Nome de coluna com ponto na fonte** (`deputado_.id`); no lake o ponto some.
+- **Nome de coluna com ponto na fonte** (`deputado_.id`); o contrato casa o nome com o ponto (`nome_na_fonte`) e o lake grava `codigo_deputado`.
 - **Dado pessoal publicado como está** (nome e código do deputado membro).
 - Conferido em 2026-12-09 com o fetcher 0.1.0 em amostra de 6 MB (15.918 linhas, lake = bruto); o arquivo inteiro não foi baixado.
+- **Tipos e falhas.** O Parquet é tipado (veja a tabela Variáveis). Um valor fora do formato do contrato derruba a conversão do arquivo quando passa de 0,1% das linhas; abaixo disso vira nulo e a contagem fica no rodapé do Parquet (`quantilica.cast_nulls`).
+- Conversão tipada conferida em 2026-12-17 contra os arquivos reais da fonte (o arquivo único vigente da fonte, lido por inteiro): nenhum valor falhou no cast.
 
 ## Exemplos
 
@@ -108,7 +111,7 @@ import polars as pl
 fd = pl.scan_parquet(
     "lake/camara/frentes-deputados/**/*.parquet", hive_partitioning=True
 )
-fd.group_by("id", "titulo").agg(pl.col("deputado_id").n_unique().alias("membros")).sort(
+fd.group_by("codigo_frente", "nome_frente").agg(pl.col("codigo_deputado").n_unique().alias("membros")).sort(
     "membros", descending=True
 ).head(10).collect()
 ```

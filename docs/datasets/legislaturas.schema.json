@@ -1,50 +1,40 @@
 {
   "fonte": "camara",
   "dataset": "legislaturas",
-  "gerado_em": "2026-12-09T08:09:12+00:00",
+  "gerado_em": "2026-12-17T10:37:21+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "idlegislatura",
+      "nome": "codigo_legislatura",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "uri",
+      "nome": "url_api",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "datainicio",
+      "nome": "data_inicio",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "datafim",
+      "nome": "data_fim",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "anoeleicao",
+      "nome": "ano_eleicao",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+        "int32"
+      ]
     }
   ],
   "arquivos": 1

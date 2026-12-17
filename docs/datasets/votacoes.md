@@ -12,10 +12,14 @@ dataset:
   unidade: "uma votação"
   granularidade: {espacial: "nacional (órgão votante)", temporal: "dia"}
   formato_bruto: "CSV UTF-8 com BOM, separador ponto e vírgula, todos os campos entre aspas, linhas terminadas em LF; textos longos têm quebra de linha dentro das aspas"
-  lake: {estado: convertido, particoes: [ano], chave: [id], colunas: 20}
+  lake: {estado: convertido, particoes: [ano], chave: [codigo_votacao], colunas: 20}
+  unidades_de_medida:
+    quantidade_votos_sim: "votos"
+    quantidade_votos_nao: "votos"
+    quantidade_votos_outros: "votos"
   dados_pessoais: nenhum
   eras: []
-  revisado_em: 2026-12-09
+  revisado_em: 2026-12-17
   versao_fetcher: 0.1.0
 ---
 
@@ -42,12 +46,12 @@ Registro de cada votação a partir de 1984: quando e em que órgão ocorreu, se
 | Formato bruto | CSV UTF-8 com BOM, separador ponto e vírgula, todos os campos entre aspas, linhas terminadas em LF; textos longos têm quebra de linha dentro das aspas |
 | Estado no lake | convertido |
 | Partições | `ano` |
-| Chave | `id` |
+| Chave | `codigo_votacao` |
 | Colunas | 20 |
-| Unidades de medida | — |
+| Unidades de medida | `quantidade_votos_sim`: votos; `quantidade_votos_nao`: votos; `quantidade_votos_outros`: votos |
 | Dados pessoais | nenhum |
 | Eras | nenhuma |
-| Revisado em | 2026-12-09 |
+| Revisado em | 2026-12-17 |
 | Versão do fetcher | 0.1.0 |
 
 ## Origem e coleta
@@ -60,52 +64,56 @@ Registro de cada votação a partir de 1984: quando e em que órgão ocorreu, se
 
 ## Conteúdo
 
-- Em 2012: 5.434 linhas com 5.434 `id` distintos, em 59 órgãos.
-- `votossim`, `votosnao` e `votosoutros` valem `0` nas votações simbólicas (sem painel); não indicam votação sem votos.
-- `idevento` vale `0` quando a votação não tem evento (98 linhas sem `urievento` em 2012); `ultimaapresentacaoproposicao_idproposicao` vale `0` quando não há proposição (2.388 linhas em 2012).
+- Em 2012: 5.434 linhas com 5.434 `codigo_votacao` distintos, em 59 órgãos.
+- `quantidade_votos_sim`, `quantidade_votos_nao` e `quantidade_votos_outros` valem `0` nas votações simbólicas (sem painel); não indicam votação sem votos.
+- `codigo_evento` vale `0` quando a votação não tem evento (98 linhas sem `url_api_evento` em 2012); `codigo_proposicao_ultima_apresentacao` vale `0` quando não há proposição (2.388 linhas em 2012).
 - Cabeçalho idêntico em todos os anos amostrados (sem quebra de layout conferida em 2026-12-09).
 
 ## Variáveis
 
-Todas as colunas ficam como texto no lake; o campo vazio vira nulo. A coluna "Na fonte" mostra o cabeçalho do CSV; o lake grava o nome em minúsculas e sem símbolos.
+Tabela derivada do contrato de colunas do fetcher: a coluna "Na fonte" mostra o cabeçalho do CSV e "Coluna no lake" o nome gravado no Parquet.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `id` | `id` | texto | Identificador da votação (`<código>-<sequência>`) | texto | todo |
-| `uri` | `uri` | texto | Endereço da API v2 do recurso (uma linha por recurso; estável) | URL | todo |
-| `data` | `data` | texto | Data da votação | AAAA-MM-DD | todo |
-| `datahoraregistro` | `dataHoraRegistro` | texto | Data e hora do registro da votação | AAAA-MM-DDThh:mm:ss | todo |
-| `idorgao` | `idOrgao` | texto | Código do órgão em que houve a votação | inteiro como texto | todo |
-| `uriorgao` | `uriOrgao` | texto | Endereço da API v2 do órgão | URL | todo |
-| `siglaorgao` | `siglaOrgao` | texto | Sigla do órgão | texto (PLEN, comissões) | todo |
-| `idevento` | `idEvento` | texto | Código do evento (sessão ou reunião); `0` quando não há | inteiro como texto | todo |
-| `urievento` | `uriEvento` | texto | Endereço da API v2 do evento | URL | todo |
-| `aprovacao` | `aprovacao` | texto | `1` se a votação aprovou a matéria, `0` se não | 0, 1 | todo |
-| `votossim` | `votosSim` | texto | Votos favoráveis | contagem | todo |
-| `votosnao` | `votosNao` | texto | Votos contrários | contagem | todo |
-| `votosoutros` | `votosOutros` | texto | Abstenções e outros votos | contagem | todo |
-| `descricao` | `descricao` | texto | Descrição do resultado da votação | texto livre | todo |
-| `ultimaaberturavotacao_datahoraregistro` | `ultimaAberturaVotacao_dataHoraRegistro` | texto | Data e hora da última abertura de votação registrada antes desta | AAAA-MM-DDThh:mm:ss | todo |
-| `ultimaaberturavotacao_descricao` | `ultimaAberturaVotacao_descricao` | texto | Descrição da abertura de votação | texto | todo |
-| `ultimaapresentacaoproposicao_datahoraregistro` | `ultimaApresentacaoProposicao_dataHoraRegistro` | texto | Data e hora da última apresentação de proposição à votação | AAAA-MM-DDThh:mm:ss | todo |
-| `ultimaapresentacaoproposicao_descricao` | `ultimaApresentacaoProposicao_descricao` | texto | Descrição da apresentação da proposição | texto livre | todo |
-| `ultimaapresentacaoproposicao_idproposicao` | `ultimaApresentacaoProposicao_idProposicao` | texto | Código da proposição apresentada; `0` quando não há | inteiro como texto | todo |
-| `ultimaapresentacaoproposicao_uriproposicao` | `ultimaApresentacaoProposicao_uriProposicao` | texto | Endereço da API v2 da proposição | URL | todo |
-| `ano` | nome do arquivo | inteiro | Ano do arquivo; é a partição | AAAA | todo |
+| `codigo_votacao` | `id` | texto | Código da votação, no formato <proposição ou evento>-<sequência>. | — | — |
+| `url_api` | `uri` | texto | Endereço da API de dados abertos da Câmara (v2) da votação. | — | — |
+| `data` | `data` | data | Data da votação. | — | — |
+| `data_hora_registro` | `dataHoraRegistro` | data e hora | Data e hora do registro da votação, no horário de Brasília da fonte, sem conversão. | — | — |
+| `codigo_orgao` | `idOrgao` | texto | Código do órgão em que houve a votação. | — | — |
+| `url_api_orgao` | `uriOrgao` | texto | Endereço da API do órgão. | — | — |
+| `sigla_orgao` | `siglaOrgao` | texto | Sigla do órgão (PLEN, comissões etc.). | — | — |
+| `codigo_evento` | `idEvento` | texto | Código do evento (sessão ou reunião); 0 quando a votação não tem evento. | — | — |
+| `url_api_evento` | `uriEvento` | texto | Endereço da API do evento; vazio quando não há evento. | — | — |
+| `foi_aprovada` | `aprovacao` | lógico | Verdadeiro quando a votação aprovou a matéria; vazio quando a fonte não informa o resultado. | — | — |
+| `quantidade_votos_sim` | `votosSim` | inteiro | Votos favoráveis; 0 nas votações simbólicas, que não têm painel. | votos | — |
+| `quantidade_votos_nao` | `votosNao` | inteiro | Votos contrários; 0 nas votações simbólicas, sem painel. | votos | — |
+| `quantidade_votos_outros` | `votosOutros` | inteiro | Abstenções e outros votos; 0 nas votações simbólicas, sem painel. | votos | — |
+| `descricao_resultado` | `descricao` | texto | Descrição do resultado da votação. | — | — |
+| `data_hora_ultima_abertura` | `ultimaAberturaVotacao_dataHoraRegistro` | data e hora | Data e hora do registro da última abertura de votação, no horário de Brasília da fonte, sem conversão. | — | — |
+| `descricao_ultima_abertura` | `ultimaAberturaVotacao_descricao` | texto | Descrição da última abertura de votação. | — | — |
+| `data_hora_ultima_apresentacao` | `ultimaApresentacaoProposicao_dataHoraRegistro` | data e hora | Data e hora do registro da última apresentação de proposição à votação, no horário de Brasília da fonte, sem conversão. | — | — |
+| `descricao_ultima_apresentacao` | `ultimaApresentacaoProposicao_descricao` | texto | Descrição da última apresentação de proposição à votação (texto longo, às vezes um parecer). | — | — |
+| `codigo_proposicao_ultima_apresentacao` | `ultimaApresentacaoProposicao_idProposicao` | texto | Código da proposição da última apresentação; 0 quando não há. | — | — |
+| `url_api_proposicao_ultima_apresentacao` | `ultimaApresentacaoProposicao_uriProposicao` | texto | Endereço da API da proposição da última apresentação. | — | — |
 
 ## No lake
 
 - Dataset `camara/votacoes`, particionado por `ano`; um Parquet por arquivo bruto vigente.
-- Nenhuma coluna é descartada nem tipada: o DuckDB lê tudo como texto (`all_varchar`) e o campo vazio vira nulo. Os nomes saem normalizados (minúsculas, sem acento, `_` no lugar de símbolos).
+- O Parquet é tipado pelo contrato de colunas do fetcher (`contratos/votacoes.columns.toml`), com nomes descritivos em português.
+- Colunas que não são texto: datas (`date`): `data`; instantes sem fuso, no horário de Brasília da fonte (`timestamp`): `data_hora_registro`, `data_hora_ultima_abertura`, `data_hora_ultima_apresentacao`; inteiros (`int32`): `quantidade_votos_sim`, `quantidade_votos_nao`, `quantidade_votos_outros`; indicadores lógicos (`bool`): `foi_aprovada`.
+- As demais colunas (códigos, endereços, nomes e textos livres) são `string`, sem tirar zeros à esquerda; o campo vazio vira nulo. Uma coluna nova na fonte faz a conversão do arquivo falhar até entrar no contrato.
 
 - O conversor lê só a versão vigente de cada arquivo (a de carimbo mais novo) e pula o que o lake já tem pelo sha256 do bruto.
 
 ## Cuidados de uso
 
-- **Zero não é ausência.** `idevento` e `ultimaapresentacaoproposicao_idproposicao` usam `0` para "sem"; filtre por `urievento` e `uriproposicao` nulos.
+- **Zero não é ausência.** `codigo_evento` e `codigo_proposicao_ultima_apresentacao` usam `0` para "sem"; filtre por `url_api_evento` e `uriproposicao` nulos.
+- **`foi_aprovada` é lógico** (`1` aprovada, `0` não) e fica nula quando a fonte não informa o resultado (47 das 10.372 votações de 2024).
 - **Votação simbólica tem contagem zerada.** Para votos individuais use `votacoes-votos`, que só existe para votação nominal (86 votações em 2012).
 - `ultimaaberturavotacao_*` está vazia na maioria das linhas (4.731 de 5.434 em 2012).
 - Conferido em 2026-12-09 com o fetcher 0.1.0, no arquivo 2012 (5.434 linhas, lake = bruto).
+- **Tipos e falhas.** O Parquet é tipado (veja a tabela Variáveis). Um valor fora do formato do contrato derruba a conversão do arquivo quando passa de 0,1% das linhas; abaixo disso vira nulo e a contagem fica no rodapé do Parquet (`quantilica.cast_nulls`).
+- Conversão tipada conferida em 2026-12-17 contra os arquivos reais da fonte (41 arquivos anuais, de 1984 a 2026): nenhum valor falhou no cast.
 
 ## Exemplos
 
@@ -114,8 +122,8 @@ import polars as pl
 
 vot = pl.scan_parquet("lake/camara/votacoes/**/*.parquet", hive_partitioning=True)
 plenario = (
-    vot.filter((pl.col("ano") == 2024) & (pl.col("siglaorgao") == "PLEN"))
-    .group_by("aprovacao")
+    vot.filter((pl.col("ano") == 2024) & (pl.col("sigla_orgao") == "PLEN"))
+    .group_by("foi_aprovada")
     .agg(pl.len().alias("votacoes"))
     .collect()
 )

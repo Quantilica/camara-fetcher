@@ -19,7 +19,7 @@ descricao = "Número da legislatura (1 a 58), como a Câmara o publica."
 nome = "url_api"
 nome_na_fonte = ["uri"]
 tipo = "string"
-descricao = "Endereço da API de dados abertos da Câmara (v2) desta legislatura."
+descricao = "Endereço da API de dados abertos da Câmara (v2) desta legislatura; vem com %s antes do número (defeito da fonte), então não serve como endereço; use codigo_legislatura."
 
 [[coluna]]
 nome = "data_inicio"

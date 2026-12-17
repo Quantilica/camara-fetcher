@@ -1,107 +1,83 @@
 {
   "fonte": "camara",
   "dataset": "votacoes-proposicoes",
-  "gerado_em": "2026-12-09T08:09:12+00:00",
+  "gerado_em": "2026-12-17T10:37:21+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "idvotacao",
+      "nome": "codigo_votacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "urivotacao",
+      "nome": "url_api_votacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
       "nome": "data",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "descricao",
+      "nome": "descricao_resultado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "proposicao_id",
+      "nome": "codigo_proposicao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "proposicao_uri",
+      "nome": "url_api_proposicao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "proposicao_titulo",
+      "nome": "titulo_proposicao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "proposicao_ementa",
+      "nome": "ementa_proposicao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "proposicao_codtipo",
+      "nome": "codigo_tipo_proposicao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "proposicao_siglatipo",
+      "nome": "sigla_tipo_proposicao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "proposicao_numero",
+      "nome": "numero_proposicao",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+        "int32"
+      ]
     },
     {
-      "nome": "proposicao_ano",
+      "nome": "ano_proposicao",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+        "int32"
+      ]
     }
   ],
-  "arquivos": 1
+  "arquivos": 2
 }

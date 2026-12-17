@@ -13,9 +13,12 @@ dataset:
   granularidade: {espacial: "nacional", temporal: "dia"}
   formato_bruto: "CSV UTF-8 com BOM, separador ponto e vírgula, todos os campos entre aspas, linhas terminadas em LF; textos longos têm quebra de linha dentro das aspas"
   lake: {estado: convertido, particoes: [ano], chave: [], colunas: 12}
+  unidades_de_medida:
+    numero_proposicao: "número"
+    ano_proposicao: "ano"
   dados_pessoais: nenhum
   eras: []
-  revisado_em: 2026-12-09
+  revisado_em: 2026-12-17
   versao_fetcher: 0.1.0
 ---
 
@@ -23,7 +26,7 @@ dataset:
 
 ## Resumo
 
-Proposições que a votação afetou (por exemplo, a que recebeu a emenda votada). Junta-se a `votacoes` por `idvotacao` = `id` e a `proposicoes` por `proposicao_id` = `id`.
+Proposições que a votação afetou (por exemplo, a que recebeu a emenda votada). Junta-se a `votacoes` por `codigo_votacao` e a `proposicoes` por `codigo_proposicao`.
 
 ## Ficha técnica
 
@@ -44,10 +47,10 @@ Proposições que a votação afetou (por exemplo, a que recebeu a emenda votada
 | Partições | `ano` |
 | Chave | — |
 | Colunas | 12 |
-| Unidades de medida | — |
+| Unidades de medida | `numero_proposicao`: número; `ano_proposicao`: ano |
 | Dados pessoais | nenhum |
 | Eras | nenhuma |
-| Revisado em | 2026-12-09 |
+| Revisado em | 2026-12-17 |
 | Versão do fetcher | 0.1.0 |
 
 ## Origem e coleta
@@ -61,33 +64,34 @@ Proposições que a votação afetou (por exemplo, a que recebeu a emenda votada
 ## Conteúdo
 
 - Em 2012: 3.711 linhas, 3.673 votações e 2.276 proposições.
-- `proposicao_ano` vai de 1990 a 2024 em 2012: a votação de um ano pode afetar proposições bem anteriores.
+- `ano_proposicao` vai de 1990 a 2024 em 2012: a votação de um ano pode afetar proposições bem anteriores.
 - Cabeçalho idêntico em todos os anos amostrados (sem quebra de layout conferida em 2026-12-09).
 
 ## Variáveis
 
-Todas as colunas ficam como texto no lake; o campo vazio vira nulo. A coluna "Na fonte" mostra o cabeçalho do CSV; o lake grava o nome em minúsculas e sem símbolos.
+Tabela derivada do contrato de colunas do fetcher: a coluna "Na fonte" mostra o cabeçalho do CSV e "Coluna no lake" o nome gravado no Parquet.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `idvotacao` | `idVotacao` | texto | Identificador da votação | texto; junta com `votacoes.id` | todo |
-| `urivotacao` | `uriVotacao` | texto | Endereço da API v2 da votação | URL | todo |
-| `data` | `data` | texto | Data da votação | AAAA-MM-DD | todo |
-| `descricao` | `descricao` | texto | Descrição da votação | texto livre | todo |
-| `proposicao_id` | `proposicao_id` | texto | Código da proposição afetada pela votação | inteiro como texto | todo |
-| `proposicao_uri` | `proposicao_uri` | texto | Endereço da API v2 da proposição | URL | todo |
-| `proposicao_titulo` | `proposicao_titulo` | texto | Título curto (`<tipo> <número>/<ano>`) | texto | todo |
-| `proposicao_ementa` | `proposicao_ementa` | texto | Ementa da proposição | texto livre | todo |
-| `proposicao_codtipo` | `proposicao_codTipo` | texto | Código do tipo da proposição | inteiro como texto | todo |
-| `proposicao_siglatipo` | `proposicao_siglaTipo` | texto | Sigla do tipo da proposição | texto | todo |
-| `proposicao_numero` | `proposicao_numero` | texto | Número da proposição | inteiro como texto | todo |
-| `proposicao_ano` | `proposicao_ano` | texto | Ano da proposição | AAAA | todo |
-| `ano` | nome do arquivo | inteiro | Ano do arquivo; é a partição | AAAA | todo |
+| `codigo_votacao` | `idVotacao` | texto | Código da votação, no formato <proposição ou evento>-<sequência>. | — | — |
+| `url_api_votacao` | `uriVotacao` | texto | Endereço da API de dados abertos da Câmara (v2) da votação. | — | — |
+| `data` | `data` | data | Data da votação. | — | — |
+| `descricao_resultado` | `descricao` | texto | Descrição do resultado da votação. | — | — |
+| `codigo_proposicao` | `proposicao_id` | texto | Código da proposição afetada pela votação na API da Câmara. | — | — |
+| `url_api_proposicao` | `proposicao_uri` | texto | Endereço da API da proposição afetada. | — | — |
+| `titulo_proposicao` | `proposicao_titulo` | texto | Título da proposição afetada (tipo, número e ano). | — | — |
+| `ementa_proposicao` | `proposicao_ementa` | texto | Ementa da proposição afetada. | — | — |
+| `codigo_tipo_proposicao` | `proposicao_codTipo` | texto | Código do tipo da proposição afetada. | — | — |
+| `sigla_tipo_proposicao` | `proposicao_siglaTipo` | texto | Sigla do tipo da proposição afetada. | — | — |
+| `numero_proposicao` | `proposicao_numero` | inteiro | Número da proposição afetada dentro do tipo e do ano. | número | — |
+| `ano_proposicao` | `proposicao_ano` | inteiro | Ano da proposição afetada. | ano | — |
 
 ## No lake
 
 - Dataset `camara/votacoes-proposicoes`, particionado por `ano`; um Parquet por arquivo bruto vigente.
-- Nenhuma coluna é descartada nem tipada: o DuckDB lê tudo como texto (`all_varchar`) e o campo vazio vira nulo. Os nomes saem normalizados (minúsculas, sem acento, `_` no lugar de símbolos).
+- O Parquet é tipado pelo contrato de colunas do fetcher (`contratos/votacoes-proposicoes.columns.toml`), com nomes descritivos em português.
+- Colunas que não são texto: datas (`date`): `data`; inteiros (`int32`): `numero_proposicao`, `ano_proposicao`.
+- As demais colunas (códigos, endereços, nomes e textos livres) são `string`, sem tirar zeros à esquerda; o campo vazio vira nulo. Uma coluna nova na fonte faz a conversão do arquivo falhar até entrar no contrato.
 
 - O conversor lê só a versão vigente de cada arquivo (a de carimbo mais novo) e pula o que o lake já tem pelo sha256 do bruto.
 
@@ -96,6 +100,8 @@ Todas as colunas ficam como texto no lake; o campo vazio vira nulo. A coluna "Na
 - **Não confunda com `votacoes-objetos`** (o que foi votado); aqui está o que foi afetado.
 - Nem toda votação aparece (3.673 das 5.434 de 2012).
 - Conferido em 2026-12-09 com o fetcher 0.1.0, no arquivo 2012 (3.711 linhas, lake = bruto).
+- **Tipos e falhas.** O Parquet é tipado (veja a tabela Variáveis). Um valor fora do formato do contrato derruba a conversão do arquivo quando passa de 0,1% das linhas; abaixo disso vira nulo e a contagem fica no rodapé do Parquet (`quantilica.cast_nulls`).
+- Conversão tipada conferida em 2026-12-17 contra os arquivos reais da fonte (40 arquivos anuais, de 1984 a 2026): nenhum valor falhou no cast.
 
 ## Exemplos
 
@@ -106,7 +112,7 @@ vp = pl.scan_parquet(
     "lake/camara/votacoes-proposicoes/**/*.parquet", hive_partitioning=True
 )
 vp.filter(pl.col("ano") == 2024).select(
-    "idvotacao", "proposicao_titulo", "proposicao_ementa"
+    "codigo_votacao", "titulo_proposicao", "ementa_proposicao"
 ).head(5).collect()
 ```
 

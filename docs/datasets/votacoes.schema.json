@@ -1,171 +1,131 @@
 {
   "fonte": "camara",
   "dataset": "votacoes",
-  "gerado_em": "2026-12-09T08:09:12+00:00",
+  "gerado_em": "2026-12-17T10:37:21+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "id",
+      "nome": "codigo_votacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "uri",
+      "nome": "url_api",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
       "nome": "data",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "datahoraregistro",
+      "nome": "data_hora_registro",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+        "timestamp[us]"
+      ]
     },
     {
-      "nome": "idorgao",
+      "nome": "codigo_orgao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "uriorgao",
+      "nome": "url_api_orgao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "siglaorgao",
+      "nome": "sigla_orgao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "idevento",
+      "nome": "codigo_evento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "urievento",
+      "nome": "url_api_evento",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "aprovacao",
+      "nome": "foi_aprovada",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+        "bool"
+      ]
     },
     {
-      "nome": "votossim",
+      "nome": "quantidade_votos_sim",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+        "int32"
+      ]
     },
     {
-      "nome": "votosnao",
+      "nome": "quantidade_votos_nao",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+        "int32"
+      ]
     },
     {
-      "nome": "votosoutros",
+      "nome": "quantidade_votos_outros",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+        "int32"
+      ]
     },
     {
-      "nome": "descricao",
+      "nome": "descricao_resultado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "ultimaaberturavotacao_datahoraregistro",
+      "nome": "data_hora_ultima_abertura",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+        "timestamp[us]"
+      ]
     },
     {
-      "nome": "ultimaaberturavotacao_descricao",
+      "nome": "descricao_ultima_abertura",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "ultimaapresentacaoproposicao_datahoraregistro",
+      "nome": "data_hora_ultima_apresentacao",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+        "timestamp[us]"
+      ]
     },
     {
-      "nome": "ultimaapresentacaoproposicao_descricao",
+      "nome": "descricao_ultima_apresentacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "ultimaapresentacaoproposicao_idproposicao",
+      "nome": "codigo_proposicao_ultima_apresentacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "ultimaapresentacaoproposicao_uriproposicao",
+      "nome": "url_api_proposicao_ultima_apresentacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     }
   ],
-  "arquivos": 1
+  "arquivos": 2
 }

@@ -7,6 +7,23 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 ## [Não lançado]
 
+### Adicionado
+
+- **Contrato de colunas por dataset** (`src/camara_fetcher/contratos/<dataset_id>.columns.toml`, empacotado com o fetcher e lido por `camara_fetcher.lake.contrato()`): nomes descritivos, nome na fonte, tipo, formato, descrição e unidade de cada coluna dos 17 datasets. A tabela Variáveis das páginas em `docs/datasets/` passa a derivar dele.
+
+### Alterado
+
+- **BREAKING (para quem lê o lake): o Parquet passa a ser tipado e os nomes das colunas mudam** (`contract_version` 2, `quantilica.schema_version` 2). Datas viram `date`, instantes viram `timestamp` (sem fuso), contagens viram `int32`, os valores em reais da cota viram `decimal` e os indicadores `0`/`1` viram lógicos; códigos, endereços e textos continuam `string`. Exemplos de nomes: `idorgao` → `codigo_orgao`, `uriorgao` → `url_api_orgao`, `votossim` → `quantidade_votos_sim`, `aprovacao` → `foi_aprovada`, `vlrliquido` → `valor_liquido`, `txtcnpjcpf` → `cnpj_cpf_fornecedor`, `datanascimento` → `data_nascimento`. A coluna `ano` das proposições (que o lake gravava como `ano_dado`) passa a se chamar `ano_proposicao`, e `numano` da cota, igual à partição, deixa de ser gravada. Um lake gerado por versões anteriores precisa ser reconstruído (`convert --force` não basta: misturaria colunas antigas e novas).
+- Uma coluna do CSV que o contrato não declara faz a conversão do arquivo falhar, com o nome da coluna na mensagem; antes ela era gravada como texto.
+- O extra `analysis` passa a depender de um `quantilica-analytics` (e de um `quantilica-core`) com contrato de colunas tipado (`DataContract.from_toml`, `DatasetSpec(contract=)`, `SCHEMA_VERSION`); os pisos de versão são fixados na release.
+- A mensagem de erro de conversão de um arquivo passa a ter todas as linhas do erro do motor (antes, só a primeira), para que a coluna que falhou apareça.
+- Os dados de teste em `tests/fixtures/` passam a ter valores no formato real (datas, números, indicadores), em vez de texto de preenchimento.
+- `ano_inicio` e `ano_fim` (ocupações dos deputados) ficam como texto, porque a fonte mistura ano com anotações (`1979e1983`); as datas dos órgãos ficam como `timestamp`, porque a fonte publica `AAAA-MM-DDT00:00:00`.
+
+### Corrigido
+
+- O exemplo de `orgaos-deputados` filtrava a partição `legislatura` como texto; ela é lida como número.
+
 ## [0.1.1] - 2026-12-13
 
 ### Corrigido

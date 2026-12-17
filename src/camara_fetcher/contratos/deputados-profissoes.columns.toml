@@ -32,7 +32,7 @@ descricao = "Data e hora do registro da profissão, no horário de Brasília da 
 nome = "codigo_tipo_profissao"
 nome_na_fonte = ["codTipoProfissao"]
 tipo = "string"
-descricao = "Código do tipo de profissão na tabela da Câmara."
+descricao = "Código da profissão na tabela da Câmara; 0 quando nenhuma profissão foi informada."
 
 [[coluna]]
 nome = "nome_profissao"

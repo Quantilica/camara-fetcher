@@ -1,100 +1,78 @@
 {
   "fonte": "camara",
   "dataset": "orgaos-deputados",
-  "gerado_em": "2026-12-09T08:09:12+00:00",
+  "gerado_em": "2026-12-17T10:37:21+00:00",
   "particoes": [
     "ano",
     "legislatura"
   ],
   "colunas": [
     {
-      "nome": "uriorgao",
+      "nome": "url_api_orgao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      ]
     },
     {
-      "nome": "siglaorgao",
+      "nome": "sigla_orgao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      ]
     },
     {
-      "nome": "nomeorgao",
+      "nome": "nome_orgao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      ]
     },
     {
-      "nome": "nomepublicacaoorgao",
+      "nome": "nome_publicacao_orgao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      ]
     },
     {
-      "nome": "urideputado",
+      "nome": "url_api_deputado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      ]
     },
     {
-      "nome": "nomedeputado",
+      "nome": "nome_deputado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      ]
     },
     {
-      "nome": "siglapartido",
+      "nome": "sigla_partido",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      ]
     },
     {
-      "nome": "siglauf",
+      "nome": "sigla_uf",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      ]
     },
     {
       "nome": "cargo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+      ]
     },
     {
-      "nome": "datainicio",
+      "nome": "data_inicio",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+        "date32[day]"
+      ]
     },
     {
-      "nome": "datafim",
+      "nome": "data_fim",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2023",
-      "periodo_fim": "2023"
+        "date32[day]"
+      ]
     }
   ],
-  "arquivos": 1
+  "arquivos": 3
 }

@@ -1,138 +1,106 @@
 {
   "fonte": "camara",
   "dataset": "orgaos",
-  "gerado_em": "2026-12-09T08:09:12+00:00",
+  "gerado_em": "2026-12-17T10:37:21+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "uri",
+      "nome": "url_api",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "sigla",
+      "nome": "sigla_orgao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "apelido",
+      "nome": "apelido_orgao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "nome",
+      "nome": "nome_orgao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "nomepublicacao",
+      "nome": "nome_publicacao_orgao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "codtipoorgao",
+      "nome": "codigo_tipo_orgao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "tipoorgao",
+      "nome": "descricao_tipo_orgao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "datainicio",
+      "nome": "data_hora_inicio",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+        "timestamp[us]"
+      ]
     },
     {
-      "nome": "datainstalacao",
+      "nome": "data_hora_instalacao",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+        "timestamp[us]"
+      ]
     },
     {
-      "nome": "datafim",
+      "nome": "data_hora_fim",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+        "timestamp[us]"
+      ]
     },
     {
-      "nome": "datafimoriginal",
+      "nome": "data_hora_fim_original",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+        "timestamp[us]"
+      ]
     },
     {
-      "nome": "codsituacao",
+      "nome": "codigo_situacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "descricaosituacao",
+      "nome": "descricao_situacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "casa",
+      "nome": "nome_casa",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
       "nome": "sala",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     },
     {
-      "nome": "urlwebsite",
+      "nome": "url_website",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2026",
-      "periodo_fim": "2026"
+      ]
     }
   ],
   "arquivos": 1

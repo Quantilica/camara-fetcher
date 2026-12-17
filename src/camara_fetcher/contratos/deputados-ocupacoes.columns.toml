@@ -49,10 +49,10 @@ descricao = "Nome do país da entidade (BRASIL em todos os registros observados)
 nome = "ano_inicio"
 nome_na_fonte = ["anoInicio"]
 tipo = "string"
-descricao = "Ano de início da ocupação, como texto: a fonte mistura ano com anotações (por exemplo 1979e1983) em cerca de 0,5% das linhas."
+descricao = "Ano de início da ocupação, digitado livremente e por isso texto: há valores como 20deabrild e 1979e1983 em cerca de 0,5% das linhas."
 
 [[coluna]]
 nome = "ano_fim"
 nome_na_fonte = ["anoFim"]
 tipo = "string"
-descricao = "Ano de fim da ocupação, como texto: a fonte mistura ano com anotações (por exemplo 1970edoInt) em cerca de 0,5% das linhas."
+descricao = "Ano de fim da ocupação, digitado livremente e por isso texto: há valores como 03/2006 e 1970edoInt em cerca de 0,5% das linhas."

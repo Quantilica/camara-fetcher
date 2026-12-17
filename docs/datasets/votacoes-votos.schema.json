@@ -1,107 +1,83 @@
 {
   "fonte": "camara",
   "dataset": "votacoes-votos",
-  "gerado_em": "2026-12-09T08:09:12+00:00",
+  "gerado_em": "2026-12-17T10:37:21+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "idvotacao",
+      "nome": "codigo_votacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "urivotacao",
+      "nome": "url_api_votacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "datahoravoto",
+      "nome": "data_hora_voto",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+        "timestamp[us]"
+      ]
     },
     {
       "nome": "voto",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "deputado_id",
+      "nome": "codigo_deputado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "deputado_uri",
+      "nome": "url_api_deputado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "deputado_nome",
+      "nome": "nome_deputado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "deputado_siglapartido",
+      "nome": "sigla_partido",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "deputado_uripartido",
+      "nome": "url_api_partido",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "deputado_siglauf",
+      "nome": "sigla_uf",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "deputado_idlegislatura",
+      "nome": "codigo_legislatura",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "deputado_urlfoto",
+      "nome": "url_foto_deputado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     }
   ],
-  "arquivos": 1
+  "arquivos": 2
 }

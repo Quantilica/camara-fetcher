@@ -50,7 +50,7 @@ descricao = "Nome parlamentar do deputado."
 nome = "sigla_partido"
 nome_na_fonte = ["siglaPartido"]
 tipo = "string"
-descricao = "Sigla do partido do deputado; vazia quando a fonte não a informa."
+descricao = "Sigla do partido do membro; vazia para quem não é deputado."
 
 [[coluna]]
 nome = "sigla_uf"
@@ -62,7 +62,7 @@ descricao = "Sigla da unidade da federação do deputado; vazia quando a fonte n
 nome = "cargo"
 nome_na_fonte = ["cargo"]
 tipo = "string"
-descricao = "Cargo do deputado no órgão (Titular, Suplente, Presidente, 1º Vice-Presidente etc.)."
+descricao = "Cargo do deputado no órgão (Titular, Suplente, Presidente, 1º Vice-Presidente etc.; 43 valores na 57ª legislatura)."
 
 [[coluna]]
 nome = "data_inicio"

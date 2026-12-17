@@ -75,10 +75,12 @@ descricao = "Sigla do tipo da proposição afetada."
 nome = "numero_proposicao"
 nome_na_fonte = ["proposicao_numero"]
 tipo = "int32"
+unidade = "número"
 descricao = "Número da proposição afetada dentro do tipo e do ano."
 
 [[coluna]]
 nome = "ano_proposicao"
 nome_na_fonte = ["proposicao_ano"]
 tipo = "int32"
+unidade = "ano"
 descricao = "Ano da proposição afetada."

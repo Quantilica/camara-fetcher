@@ -1,67 +1,53 @@
 {
   "fonte": "camara",
   "dataset": "votacoes-orientacoes",
-  "gerado_em": "2026-12-09T08:09:12+00:00",
+  "gerado_em": "2026-12-17T10:37:21+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "idvotacao",
+      "nome": "codigo_votacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "urivotacao",
+      "nome": "url_api_votacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "siglaorgao",
+      "nome": "sigla_orgao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "descricao",
+      "nome": "descricao_resultado",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "siglabancada",
+      "nome": "sigla_bancada",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
-      "nome": "uribancada",
+      "nome": "url_api_bancada",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     },
     {
       "nome": "orientacao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2012",
-      "periodo_fim": "2012"
+      ]
     }
   ],
-  "arquivos": 1
+  "arquivos": 2
 }

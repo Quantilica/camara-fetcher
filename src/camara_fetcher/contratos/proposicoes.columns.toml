@@ -31,12 +31,14 @@ descricao = "Sigla do tipo de proposição (PL, PEC, REQ, EMC etc.)."
 nome = "numero_proposicao"
 nome_na_fonte = ["numero"]
 tipo = "int32"
+unidade = "número"
 descricao = "Número da proposição dentro do tipo e do ano."
 
 [[coluna]]
 nome = "ano_proposicao"
 nome_na_fonte = ["ano"]
 tipo = "int32"
+unidade = "ano"
 descricao = "Ano da proposição (0 em algumas proposições sem ano)."
 
 [[coluna]]
@@ -123,6 +125,7 @@ descricao = "Data e hora do último andamento (tramitação) da proposição, no
 nome = "sequencia_ultimo_status"
 nome_na_fonte = ["ultimoStatus_sequencia"]
 tipo = "int32"
+unidade = "ordem"
 descricao = "Número de ordem do último andamento na tramitação da proposição."
 
 [[coluna]]

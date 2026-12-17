@@ -12,10 +12,14 @@ dataset:
   unidade: "um tema de uma proposição"
   granularidade: {espacial: "nacional", temporal: "ano da proposição"}
   formato_bruto: "CSV UTF-8 com BOM, separador ponto e vírgula, todos os campos entre aspas, linhas terminadas em LF; textos longos têm quebra de linha dentro das aspas"
-  lake: {estado: convertido, particoes: [ano], chave: [], colunas: 6}
+  lake: {estado: convertido, particoes: [ano], chave: [], colunas: 7}
+  unidades_de_medida:
+    numero_proposicao: "número"
+    ano_proposicao: "ano"
+    relevancia: "grau, de 0 a 3"
   dados_pessoais: nenhum
   eras: []
-  revisado_em: 2026-12-09
+  revisado_em: 2026-12-17
   versao_fetcher: 0.1.0
 ---
 
@@ -43,11 +47,11 @@ Classificação temática das proposições (30 temas em 2024). A tabela traz a 
 | Estado no lake | convertido |
 | Partições | `ano` |
 | Chave | — |
-| Colunas | 6 |
-| Unidades de medida | — |
+| Colunas | 7 |
+| Unidades de medida | `numero_proposicao`: número; `ano_proposicao`: ano; `relevancia`: grau, de 0 a 3 |
 | Dados pessoais | nenhum |
 | Eras | nenhuma |
-| Revisado em | 2026-12-09 |
+| Revisado em | 2026-12-17 |
 | Versão do fetcher | 0.1.0 |
 
 ## Origem e coleta
@@ -61,36 +65,40 @@ Classificação temática das proposições (30 temas em 2024). A tabela traz a 
 ## Conteúdo
 
 - Em 2012: 5.496 linhas para 4.917 proposições. Uma proposição pode ter mais de um tema.
-- A fonte não traz o `id` da proposição, só `uriproposicao` (`.../proposicoes/<id>`), tipo e número; o `id` está no fim do endereço.
-- A coluna `ano` da fonte coincide com a partição `ano` em todas as linhas dos arquivos conferidos (2012 e 2024); por isso o conversor do lake a omite, e o ano está na partição. Se um arquivo trouxer `ano` diferente da partição, a coluna aparece como `ano_dado`.
+- A fonte não traz o código da proposição (`codigo_proposicao`), só `url_api_proposicao` (`.../proposicoes/<id>`), tipo e número; o código está no fim do endereço.
+- A coluna `ano` da fonte (o ano da proposição) coincide com a partição `ano` em todas as linhas dos arquivos conferidos (2012 e 2024) e é gravada como `ano_proposicao`.
 - Cabeçalho idêntico em todos os anos amostrados (sem quebra de layout conferida em 2026-12-09).
 
 ## Variáveis
 
-Todas as colunas ficam como texto no lake; o campo vazio vira nulo. A coluna "Na fonte" mostra o cabeçalho do CSV; o lake grava o nome em minúsculas e sem símbolos.
+Tabela derivada do contrato de colunas do fetcher: a coluna "Na fonte" mostra o cabeçalho do CSV e "Coluna no lake" o nome gravado no Parquet.
 
 | Coluna no lake | Na fonte | Tipo | Descrição | Unidade / códigos | Período |
 |---|---|---|---|---|---|
-| `uriproposicao` | `uriProposicao` | texto | Endereço da API v2 da proposição | URL | todo |
-| `siglatipo` | `siglaTipo` | texto | Sigla do tipo da proposição | texto | todo |
-| `numero` | `numero` | texto | Número da proposição | inteiro como texto | todo |
-| `codtema` | `codTema` | texto | Código do tema | inteiro como texto (30 temas em 2024) | todo |
-| `tema` | `tema` | texto | Nome do tema da proposição | texto | todo |
-| `relevancia` | `relevancia` | texto | Relevância do tema para a proposição | inteiro como texto; só `0` nos arquivos conferidos | todo |
-| `ano` | nome do arquivo | inteiro | Ano do arquivo; é a partição | AAAA | todo |
+| `url_api_proposicao` | `uriProposicao` | texto | Endereço da API de dados abertos da Câmara (v2) da proposição. | — | — |
+| `sigla_tipo` | `siglaTipo` | texto | Sigla do tipo de proposição. | — | — |
+| `numero_proposicao` | `numero` | inteiro | Número da proposição dentro do tipo e do ano. | número | — |
+| `ano_proposicao` | `ano` | inteiro | Ano da proposição. | ano | — |
+| `codigo_tema` | `codTema` | texto | Código do tema na tabela da Câmara. | — | — |
+| `nome_tema` | `tema` | texto | Nome do tema da proposição. | — | — |
+| `relevancia` | `relevancia` | inteiro | Grau de relevância do tema para a proposição, de 0 a 3; vale 0 em quase todas as linhas. | grau, de 0 a 3 | — |
 
 ## No lake
 
 - Dataset `camara/proposicoes-temas`, particionado por `ano`; um Parquet por arquivo bruto vigente.
-- Nenhuma coluna é descartada nem tipada: o DuckDB lê tudo como texto (`all_varchar`) e o campo vazio vira nulo. Os nomes saem normalizados (minúsculas, sem acento, `_` no lugar de símbolos).
-- A coluna `ano` da fonte não aparece como coluna quando é igual à partição (nenhuma informação se perde: o valor está em `ano=`).
+- O Parquet é tipado pelo contrato de colunas do fetcher (`contratos/proposicoes-temas.columns.toml`), com nomes descritivos em português.
+- Colunas que não são texto: inteiros (`int32`): `numero_proposicao`, `ano_proposicao`, `relevancia`.
+- As demais colunas (códigos, endereços, nomes e textos livres) são `string`, sem tirar zeros à esquerda; o campo vazio vira nulo. Uma coluna nova na fonte faz a conversão do arquivo falhar até entrar no contrato.
+- A coluna `ano` da fonte é gravada como `ano_proposicao`, porque o nome `ano` é da partição.
 - O conversor lê só a versão vigente de cada arquivo (a de carimbo mais novo) e pula o que o lake já tem pelo sha256 do bruto.
 
 ## Cuidados de uso
 
-- **Junção por endereço.** Para juntar com `proposicoes`, extraia o `id` do fim de `uriproposicao` (`regexp_extract`), ou junte por tipo, número e ano.
-- `relevancia` vale `0` em todas as linhas conferidas (2012 e 2024).
+- **Junção por endereço.** Para juntar com `proposicoes`, extraia o código do fim de `url_api_proposicao` (`regexp_extract`) e junte com `codigo_proposicao`, ou junte por `sigla_tipo`, `numero_proposicao` e `ano_proposicao`.
+- `relevancia` vale `0` em todas as linhas de 2012; em 2024 vai de 0 a 3, mas 23.751 das 23.771 linhas valem 0 (conferido em 2026-12-17).
 - Conferido em 2026-12-09 com o fetcher 0.1.0, nos arquivos 2012 (5.496 linhas) e 2024.
+- **Tipos e falhas.** O Parquet é tipado (veja a tabela Variáveis). Um valor fora do formato do contrato derruba a conversão do arquivo quando passa de 0,1% das linhas; abaixo disso vira nulo e a contagem fica no rodapé do Parquet (`quantilica.cast_nulls`).
+- Conversão tipada conferida em 2026-12-17 contra os arquivos reais da fonte (81 arquivos anuais, de 1946 a 2026): nenhum valor falhou no cast.
 
 ## Exemplos
 
@@ -102,8 +110,8 @@ temas = pl.scan_parquet(
 )
 por_tema = (
     temas.filter(pl.col("ano") == 2024)
-    .group_by("tema")
-    .agg(pl.col("uriproposicao").n_unique().alias("proposicoes"))
+    .group_by("nome_tema")
+    .agg(pl.col("url_api_proposicao").n_unique().alias("proposicoes"))
     .sort("proposicoes", descending=True)
     .collect()
 )

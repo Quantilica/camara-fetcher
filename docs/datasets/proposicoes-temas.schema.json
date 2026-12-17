@@ -1,59 +1,53 @@
 {
   "fonte": "camara",
   "dataset": "proposicoes-temas",
-  "gerado_em": "2026-12-09T08:09:12+00:00",
+  "gerado_em": "2026-12-17T10:37:21+00:00",
   "particoes": [
     "ano"
   ],
   "colunas": [
     {
-      "nome": "uriproposicao",
+      "nome": "url_api_proposicao",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "siglatipo",
+      "nome": "sigla_tipo",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      ]
     },
     {
-      "nome": "numero",
+      "nome": "numero_proposicao",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+        "int32"
+      ]
     },
     {
-      "nome": "codtema",
+      "nome": "ano_proposicao",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+        "int32"
+      ]
     },
     {
-      "nome": "tema",
+      "nome": "codigo_tema",
       "tipos": [
         "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+      ]
+    },
+    {
+      "nome": "nome_tema",
+      "tipos": [
+        "string"
+      ]
     },
     {
       "nome": "relevancia",
       "tipos": [
-        "string"
-      ],
-      "periodo_inicio": "2024",
-      "periodo_fim": "2024"
+        "int32"
+      ]
     }
   ],
-  "arquivos": 1
+  "arquivos": 2
 }

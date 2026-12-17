@@ -79,7 +79,7 @@ nome = "quantidade_votos_sim"
 nome_na_fonte = ["votosSim"]
 tipo = "int32"
 unidade = "votos"
-descricao = "Votos favoráveis; 0 nas votações simbólicas, sem painel."
+descricao = "Votos favoráveis; 0 nas votações simbólicas, que não têm painel."
 
 [[coluna]]
 nome = "quantidade_votos_nao"

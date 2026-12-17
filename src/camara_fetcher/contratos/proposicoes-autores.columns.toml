@@ -74,6 +74,7 @@ descricao = "Sigla da unidade da federação do autor, quando é parlamentar."
 nome = "ordem_assinatura"
 nome_na_fonte = ["ordemAssinatura"]
 tipo = "int32"
+unidade = "ordem"
 descricao = "Posição do autor na ordem de assinatura da proposição."
 
 [[coluna]]

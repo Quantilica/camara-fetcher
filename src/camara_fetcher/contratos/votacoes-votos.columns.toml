@@ -32,7 +32,7 @@ descricao = "Data e hora do voto, no horário de Brasília da fonte, sem convers
 nome = "voto"
 nome_na_fonte = ["voto"]
 tipo = "string"
-descricao = "Voto do deputado: Sim, Não, Obstrução, Abstenção ou Artigo 17."
+descricao = "Voto do deputado: Sim, Não, Abstenção, Obstrução ou Artigo 17 (voto do presidente da sessão); vazio em parte das linhas."
 
 [[coluna]]
 nome = "codigo_deputado"
