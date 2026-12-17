@@ -1,0 +1,41 @@
+# Contrato de colunas do dataset camara/deputados-profissoes.
+# Lido por camara_fetcher.lake.contrato(); descreve o CSV da Câmara dos Deputados
+# (ponto e vírgula, textos entre aspas, datas AAAA-MM-DD) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "deputados-profissoes"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "url_api_deputado"
+nome_na_fonte = ["uri"]
+tipo = "string"
+obrigatoria = true
+descricao = "Endereço da API de dados abertos da Câmara (v2) do deputado."
+
+[[coluna]]
+nome = "codigo_deputado"
+nome_na_fonte = ["id"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do deputado na API da Câmara; se repete uma vez por profissão."
+
+[[coluna]]
+nome = "data_hora_registro"
+nome_na_fonte = ["dataHora"]
+tipo = "timestamp"
+formato = "iso"
+descricao = "Data e hora do registro da profissão, no horário de Brasília da fonte, sem conversão; vazia em parte das linhas."
+
+[[coluna]]
+nome = "codigo_tipo_profissao"
+nome_na_fonte = ["codTipoProfissao"]
+tipo = "string"
+descricao = "Código do tipo de profissão na tabela da Câmara."
+
+[[coluna]]
+nome = "nome_profissao"
+nome_na_fonte = ["titulo"]
+tipo = "string"
+descricao = "Nome da profissão declarada pelo deputado."

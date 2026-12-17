@@ -1,0 +1,58 @@
+# Contrato de colunas do dataset camara/deputados-ocupacoes.
+# Lido por camara_fetcher.lake.contrato(); descreve o CSV da Câmara dos Deputados
+# (ponto e vírgula, textos entre aspas, datas AAAA-MM-DD) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "deputados-ocupacoes"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_deputado"
+nome_na_fonte = ["id"]
+tipo = "string"
+obrigatoria = true
+chave_cruzamento = true
+descricao = "Código do deputado na API da Câmara; se repete uma vez por ocupação."
+
+[[coluna]]
+nome = "url_api_deputado"
+nome_na_fonte = ["uri"]
+tipo = "string"
+descricao = "Endereço da API de dados abertos da Câmara (v2) do deputado."
+
+[[coluna]]
+nome = "titulo_ocupacao"
+nome_na_fonte = ["titulo"]
+tipo = "string"
+descricao = "Título da ocupação ou do cargo exercido (texto livre, como declarado)."
+
+[[coluna]]
+nome = "nome_entidade"
+nome_na_fonte = ["entidade"]
+tipo = "string"
+descricao = "Nome da entidade (empresa, órgão ou instituição) em que a ocupação foi exercida."
+
+[[coluna]]
+nome = "sigla_uf_entidade"
+nome_na_fonte = ["entidadeUF"]
+tipo = "string"
+descricao = "Sigla da unidade da federação da entidade, como a fonte publica (a caixa nem sempre é maiúscula)."
+
+[[coluna]]
+nome = "nome_pais_entidade"
+nome_na_fonte = ["entidadePais"]
+tipo = "string"
+descricao = "Nome do país da entidade (BRASIL em todos os registros observados)."
+
+[[coluna]]
+nome = "ano_inicio"
+nome_na_fonte = ["anoInicio"]
+tipo = "string"
+descricao = "Ano de início da ocupação, como texto: a fonte mistura ano com anotações (por exemplo 1979e1983) em cerca de 0,5% das linhas."
+
+[[coluna]]
+nome = "ano_fim"
+nome_na_fonte = ["anoFim"]
+tipo = "string"
+descricao = "Ano de fim da ocupação, como texto: a fonte mistura ano com anotações (por exemplo 1970edoInt) em cerca de 0,5% das linhas."

@@ -1,0 +1,97 @@
+# Contrato de colunas do dataset camara/frentes-deputados.
+# Lido por camara_fetcher.lake.contrato(); descreve o CSV da Câmara dos Deputados
+# (ponto e vírgula, textos entre aspas, datas AAAA-MM-DD) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "frentes-deputados"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_frente"
+nome_na_fonte = ["id"]
+tipo = "string"
+obrigatoria = true
+chave_cruzamento = true
+descricao = "Código da frente parlamentar na API da Câmara."
+
+[[coluna]]
+nome = "url_api_frente"
+nome_na_fonte = ["uri"]
+tipo = "string"
+descricao = "Endereço da API de dados abertos da Câmara (v2) da frente."
+
+[[coluna]]
+nome = "nome_frente"
+nome_na_fonte = ["titulo"]
+tipo = "string"
+descricao = "Nome da frente parlamentar."
+
+[[coluna]]
+nome = "codigo_deputado"
+nome_na_fonte = ["deputado_.id"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do deputado membro da frente na API da Câmara."
+
+[[coluna]]
+nome = "url_api_deputado"
+nome_na_fonte = ["deputado_.uri"]
+tipo = "string"
+descricao = "Endereço da API de dados abertos da Câmara (v2) do deputado."
+
+[[coluna]]
+nome = "url_api_partido"
+nome_na_fonte = ["deputado_.uriPartido"]
+tipo = "string"
+descricao = "Endereço da API de dados abertos da Câmara (v2) do partido do deputado."
+
+[[coluna]]
+nome = "nome_deputado"
+nome_na_fonte = ["deputado_.nome"]
+tipo = "string"
+descricao = "Nome parlamentar do deputado."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["deputado_.siglaUf"]
+tipo = "string"
+descricao = "Sigla da unidade da federação do deputado."
+
+[[coluna]]
+nome = "codigo_legislatura"
+nome_na_fonte = ["deputado_.idLegislatura"]
+tipo = "string"
+descricao = "Número da legislatura a que se refere a participação do deputado."
+
+[[coluna]]
+nome = "url_foto_deputado"
+nome_na_fonte = ["deputado_.urlFoto"]
+tipo = "string"
+descricao = "Endereço da foto do deputado."
+
+[[coluna]]
+nome = "codigo_cargo"
+nome_na_fonte = ["deputado_.codTitulo"]
+tipo = "string"
+descricao = "Código do papel do deputado na frente (por exemplo 1004 para membro e 14 para coordenador)."
+
+[[coluna]]
+nome = "descricao_cargo"
+nome_na_fonte = ["deputado_.titulo"]
+tipo = "string"
+descricao = "Papel do deputado na frente (Membro ou Coordenador; a fonte traz também a grafia Coordernador)."
+
+[[coluna]]
+nome = "data_inicio"
+nome_na_fonte = ["dataInicio"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de início da participação do deputado na frente; vazia em todos os registros observados."
+
+[[coluna]]
+nome = "data_fim"
+nome_na_fonte = ["dataFim"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de fim da participação do deputado na frente; vazia em todos os registros observados."

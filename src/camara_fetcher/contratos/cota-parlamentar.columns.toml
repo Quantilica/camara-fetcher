@@ -1,0 +1,214 @@
+# Contrato de colunas do dataset camara/cota-parlamentar.
+# Lido por camara_fetcher.lake.contrato(); descreve o CSV da Câmara dos Deputados
+# (ponto e vírgula, textos entre aspas, datas AAAA-MM-DD) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "cota-parlamentar"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "nome_parlamentar"
+nome_na_fonte = ["txNomeParlamentar"]
+tipo = "string"
+descricao = "Nome parlamentar do deputado que fez a despesa."
+
+[[coluna]]
+nome = "cpf"
+nome_na_fonte = ["cpf"]
+tipo = "string"
+descricao = "CPF do deputado, como a fonte publica (vazio em todos os registros observados)."
+
+[[coluna]]
+nome = "codigo_deputado"
+nome_na_fonte = ["ideCadastro"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do deputado no cadastro da Câmara (o mesmo da API); vazio em parte das linhas recentes."
+
+[[coluna]]
+nome = "codigo_carteira_parlamentar"
+nome_na_fonte = ["nuCarteiraParlamentar"]
+tipo = "string"
+descricao = "Número da carteira parlamentar do deputado; vazio quando não consta."
+
+[[coluna]]
+nome = "ano_inicio_legislatura"
+nome_na_fonte = ["nuLegislatura"]
+tipo = "int32"
+unidade = "ano"
+descricao = "Ano de início da legislatura do mandato (por exemplo 2023 para a 57ª)."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["sgUF"]
+tipo = "string"
+descricao = "Sigla da unidade da federação do deputado."
+
+[[coluna]]
+nome = "sigla_partido"
+nome_na_fonte = ["sgPartido"]
+tipo = "string"
+descricao = "Sigla do partido do deputado na época da despesa; vazia em parte das linhas recentes."
+
+[[coluna]]
+nome = "codigo_legislatura"
+nome_na_fonte = ["codLegislatura"]
+tipo = "string"
+descricao = "Número da legislatura do mandato."
+
+[[coluna]]
+nome = "codigo_subcota"
+nome_na_fonte = ["numSubCota"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da subcota (categoria da despesa) na tabela da Câmara."
+
+[[coluna]]
+nome = "descricao_subcota"
+nome_na_fonte = ["txtDescricao"]
+tipo = "string"
+descricao = "Descrição da subcota (por exemplo Combustíveis e Lubrificantes)."
+
+[[coluna]]
+nome = "codigo_especificacao_subcota"
+nome_na_fonte = ["numEspecificacaoSubCota"]
+tipo = "string"
+descricao = "Código da especificação da subcota."
+
+[[coluna]]
+nome = "descricao_especificacao_subcota"
+nome_na_fonte = ["txtDescricaoEspecificacao"]
+tipo = "string"
+descricao = "Descrição da especificação da subcota (por exemplo Veículos Automotores)."
+
+[[coluna]]
+nome = "nome_fornecedor"
+nome_na_fonte = ["txtFornecedor"]
+tipo = "string"
+descricao = "Nome do fornecedor, como informado na prestação de contas."
+
+[[coluna]]
+nome = "cnpj_cpf_fornecedor"
+nome_na_fonte = ["txtCNPJCPF"]
+tipo = "string"
+descricao = "CNPJ ou CPF do fornecedor, como a fonte publica (com a pontuação da fonte, sem máscara de ocultação)."
+
+[[coluna]]
+nome = "numero_documento"
+nome_na_fonte = ["txtNumero"]
+tipo = "string"
+descricao = "Número do documento fiscal, texto livre (inclui S/N e variações)."
+
+[[coluna]]
+nome = "codigo_tipo_documento"
+nome_na_fonte = ["indTipoDocumento"]
+tipo = "string"
+descricao = "Código do tipo de documento fiscal (a fonte distingue, por exemplo, nota fiscal, recibo e despesa no exterior)."
+
+[[coluna]]
+nome = "data_hora_emissao"
+nome_na_fonte = ["datEmissao"]
+tipo = "timestamp"
+formato = "iso"
+descricao = "Data de emissão do documento; a fonte publica a hora, sempre 00:00:00, sem fuso (é um dia de calendário)."
+
+[[coluna]]
+nome = "valor_documento"
+nome_na_fonte = ["vlrDocumento"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor do documento, em reais, com duas casas decimais."
+
+[[coluna]]
+nome = "valor_glosa"
+nome_na_fonte = ["vlrGlosa"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor glosado (não reembolsado) do documento, em reais."
+
+[[coluna]]
+nome = "valor_liquido"
+nome_na_fonte = ["vlrLiquido"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor líquido da despesa (documento menos glosa), em reais."
+
+[[coluna]]
+nome = "mes"
+nome_na_fonte = ["numMes"]
+tipo = "int32"
+descricao = "Mês de competência da despesa (1 a 12)."
+
+[[coluna]]
+nome = "ano"
+nome_na_fonte = ["numAno"]
+tipo = "int32"
+unidade = "ano"
+descricao = "Ano de competência da despesa; é o mesmo valor da partição ano (o arquivo é por ano), por isso não é gravado dentro do Parquet."
+
+[[coluna]]
+nome = "numero_parcela"
+nome_na_fonte = ["numParcela"]
+tipo = "int32"
+descricao = "Número da parcela do documento (0 quando não é parcelado)."
+
+[[coluna]]
+nome = "nome_passageiro"
+nome_na_fonte = ["txtPassageiro"]
+tipo = "string"
+descricao = "Nome do passageiro, nas despesas de passagem aérea; vários nomes vêm separados por ponto e vírgula."
+
+[[coluna]]
+nome = "trecho"
+nome_na_fonte = ["txtTrecho"]
+tipo = "string"
+descricao = "Trecho da viagem (origem e destino), nas despesas de passagem aérea."
+
+[[coluna]]
+nome = "codigo_lote"
+nome_na_fonte = ["numLote"]
+tipo = "string"
+descricao = "Número do lote de ressarcimento a que a despesa pertence."
+
+[[coluna]]
+nome = "codigo_ressarcimento"
+nome_na_fonte = ["numRessarcimento"]
+tipo = "string"
+descricao = "Número do ressarcimento, quando a despesa foi restituída."
+
+[[coluna]]
+nome = "data_hora_pagamento_restituicao"
+nome_na_fonte = ["datPagamentoRestituicao"]
+tipo = "timestamp"
+formato = "iso"
+descricao = "Data do pagamento da restituição, quando houve; sem fuso."
+
+[[coluna]]
+nome = "valor_restituicao"
+nome_na_fonte = ["vlrRestituicao"]
+tipo = "decimal(18,2)"
+separador_decimal = "."
+unidade = "R$"
+descricao = "Valor restituído pelo deputado, em reais, quando houve."
+
+[[coluna]]
+nome = "codigo_deputado_cota"
+nome_na_fonte = ["nuDeputadoId"]
+tipo = "string"
+descricao = "Identificador do parlamentar no sistema da cota, diferente do código do cadastro."
+
+[[coluna]]
+nome = "codigo_documento"
+nome_na_fonte = ["ideDocumento"]
+tipo = "string"
+descricao = "Identificador do documento no sistema da cota (0 em alguns registros)."
+
+[[coluna]]
+nome = "url_documento"
+nome_na_fonte = ["urlDocumento"]
+tipo = "string"
+descricao = "Endereço do documento (nota fiscal ou recibo) no site da Câmara."

@@ -1,0 +1,198 @@
+# Contrato de colunas do dataset camara/proposicoes.
+# Lido por camara_fetcher.lake.contrato(); descreve o CSV da Câmara dos Deputados
+# (ponto e vírgula, textos entre aspas, datas AAAA-MM-DD) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "proposicoes"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_proposicao"
+nome_na_fonte = ["id"]
+tipo = "string"
+obrigatoria = true
+chave_cruzamento = true
+descricao = "Código da proposição na API da Câmara."
+
+[[coluna]]
+nome = "url_api"
+nome_na_fonte = ["uri"]
+tipo = "string"
+descricao = "Endereço da API de dados abertos da Câmara (v2) da proposição."
+
+[[coluna]]
+nome = "sigla_tipo"
+nome_na_fonte = ["siglaTipo"]
+tipo = "string"
+descricao = "Sigla do tipo de proposição (PL, PEC, REQ, EMC etc.)."
+
+[[coluna]]
+nome = "numero_proposicao"
+nome_na_fonte = ["numero"]
+tipo = "int32"
+descricao = "Número da proposição dentro do tipo e do ano."
+
+[[coluna]]
+nome = "ano_proposicao"
+nome_na_fonte = ["ano"]
+tipo = "int32"
+descricao = "Ano da proposição (0 em algumas proposições sem ano)."
+
+[[coluna]]
+nome = "codigo_tipo"
+nome_na_fonte = ["codTipo"]
+tipo = "string"
+descricao = "Código do tipo de proposição na tabela da Câmara."
+
+[[coluna]]
+nome = "descricao_tipo"
+nome_na_fonte = ["descricaoTipo"]
+tipo = "string"
+descricao = "Descrição do tipo de proposição."
+
+[[coluna]]
+nome = "ementa"
+nome_na_fonte = ["ementa"]
+tipo = "string"
+descricao = "Ementa (resumo oficial) da proposição."
+
+[[coluna]]
+nome = "ementa_detalhada"
+nome_na_fonte = ["ementaDetalhada"]
+tipo = "string"
+descricao = "Ementa detalhada da proposição, quando existe."
+
+[[coluna]]
+nome = "palavras_chave"
+nome_na_fonte = ["keywords"]
+tipo = "string"
+descricao = "Palavras-chave da proposição, em texto."
+
+[[coluna]]
+nome = "data_hora_apresentacao"
+nome_na_fonte = ["dataApresentacao"]
+tipo = "timestamp"
+formato = "iso"
+descricao = "Data e hora de apresentação da proposição, no horário de Brasília da fonte, sem conversão."
+
+[[coluna]]
+nome = "url_api_orgao_numerador"
+nome_na_fonte = ["uriOrgaoNumerador"]
+tipo = "string"
+descricao = "Endereço da API do órgão que numerou a proposição."
+
+[[coluna]]
+nome = "url_api_proposicao_anterior"
+nome_na_fonte = ["uriPropAnterior"]
+tipo = "string"
+descricao = "Endereço da API da proposição anterior (vazio em todos os registros observados)."
+
+[[coluna]]
+nome = "url_api_proposicao_principal"
+nome_na_fonte = ["uriPropPrincipal"]
+tipo = "string"
+descricao = "Endereço da API da proposição principal, quando esta é acessória."
+
+[[coluna]]
+nome = "url_api_proposicao_posterior"
+nome_na_fonte = ["uriPropPosterior"]
+tipo = "string"
+descricao = "Endereço da proposição posterior, que pode ser do Senado."
+
+[[coluna]]
+nome = "url_inteiro_teor"
+nome_na_fonte = ["urlInteiroTeor"]
+tipo = "string"
+descricao = "Endereço do texto integral da proposição no site da Câmara."
+
+[[coluna]]
+nome = "urn_final"
+nome_na_fonte = ["urnFinal"]
+tipo = "string"
+descricao = "Identificador LexML (URN) da norma resultante (vazio em todos os registros observados)."
+
+[[coluna]]
+nome = "data_hora_ultimo_status"
+nome_na_fonte = ["ultimoStatus_dataHora"]
+tipo = "timestamp"
+formato = "iso"
+descricao = "Data e hora do último andamento (tramitação) da proposição, no horário de Brasília da fonte, sem conversão."
+
+[[coluna]]
+nome = "sequencia_ultimo_status"
+nome_na_fonte = ["ultimoStatus_sequencia"]
+tipo = "int32"
+descricao = "Número de ordem do último andamento na tramitação da proposição."
+
+[[coluna]]
+nome = "url_api_relator_ultimo_status"
+nome_na_fonte = ["ultimoStatus_uriRelator"]
+tipo = "string"
+descricao = "Endereço da API do relator indicado no último andamento."
+
+[[coluna]]
+nome = "codigo_orgao_ultimo_status"
+nome_na_fonte = ["ultimoStatus_idOrgao"]
+tipo = "string"
+descricao = "Código do órgão onde ocorreu o último andamento."
+
+[[coluna]]
+nome = "sigla_orgao_ultimo_status"
+nome_na_fonte = ["ultimoStatus_siglaOrgao"]
+tipo = "string"
+descricao = "Sigla do órgão onde ocorreu o último andamento."
+
+[[coluna]]
+nome = "url_api_orgao_ultimo_status"
+nome_na_fonte = ["ultimoStatus_uriOrgao"]
+tipo = "string"
+descricao = "Endereço da API do órgão onde ocorreu o último andamento."
+
+[[coluna]]
+nome = "regime_ultimo_status"
+nome_na_fonte = ["ultimoStatus_regime"]
+tipo = "string"
+descricao = "Regime de tramitação (ordinário, prioridade, urgência etc.) no último andamento."
+
+[[coluna]]
+nome = "descricao_tramitacao_ultimo_status"
+nome_na_fonte = ["ultimoStatus_descricaoTramitacao"]
+tipo = "string"
+descricao = "Descrição do tipo de tramitação do último andamento."
+
+[[coluna]]
+nome = "codigo_tipo_tramitacao_ultimo_status"
+nome_na_fonte = ["ultimoStatus_idTipoTramitacao"]
+tipo = "string"
+descricao = "Código do tipo de tramitação do último andamento."
+
+[[coluna]]
+nome = "descricao_situacao_ultimo_status"
+nome_na_fonte = ["ultimoStatus_descricaoSituacao"]
+tipo = "string"
+descricao = "Descrição da situação da proposição no último andamento."
+
+[[coluna]]
+nome = "codigo_situacao_ultimo_status"
+nome_na_fonte = ["ultimoStatus_idSituacao"]
+tipo = "string"
+descricao = "Código da situação da proposição no último andamento."
+
+[[coluna]]
+nome = "despacho_ultimo_status"
+nome_na_fonte = ["ultimoStatus_despacho"]
+tipo = "string"
+descricao = "Texto do despacho do último andamento (pode ser longo e ter quebras de linha)."
+
+[[coluna]]
+nome = "apreciacao_ultimo_status"
+nome_na_fonte = ["ultimoStatus_apreciacao"]
+tipo = "string"
+descricao = "Forma de apreciação da proposição (conclusiva ou do Plenário) no último andamento."
+
+[[coluna]]
+nome = "url_ultimo_status"
+nome_na_fonte = ["ultimoStatus_url"]
+tipo = "string"
+descricao = "Endereço do documento do último andamento no site da Câmara."

@@ -10,18 +10,25 @@ Um dataset por padrão de arquivo do conjunto padrão (17), todos com ``ano=``:
 * ``orgaos-deputados`` (um arquivo por legislatura, ``-L57``): ``ano`` é o ano de
   início da legislatura e ``legislatura`` a identifica.
 
-Nenhuma coluna é descartada ou tipada: o DuckDB lê tudo como texto
-(`all_varchar`) e o campo vazio vira nulo. A única troca de nome é a do próprio
-conversor do lake, quando uma coluna da fonte chama-se como a partição (`ano` nas
-proposições e nos temas): a coluna vira `ano_dado`. CPF, nome civil e data de nascimento
-de deputado, fornecedor pessoa física e passageiro da cota seguem como a Câmara
-os publica (o fetcher espelha tudo).
+O Parquet é tipado (``quantilica.schema_version`` 2). Cada dataset tem um contrato
+de colunas, empacotado como ``contratos/<dataset_id>.columns.toml`` e lido por
+:func:`contrato`: ele dá o nome da coluna no lake, casa o nome com o cabeçalho do
+CSV (``nome_na_fonte``) e diz como cada coluna é lida (datas ``AAAA-MM-DD``,
+instantes ISO, valores com ponto decimal, indicadores ``0``/``1``). O DuckDB lê o
+CSV como texto e o contrato converte; uma coluna do CSV que o contrato não declara é
+erro, e o valor que não converte derruba o arquivo acima da tolerância do contrato.
+A coluna ``ano`` das proposições e dos temas (o ano da proposição) chama-se
+``ano_proposicao`` no lake, porque ``ano`` é a partição. CPF, nome civil e data de
+nascimento de deputado, fornecedor pessoa física e passageiro da cota seguem como a
+Câmara os publica (o fetcher espelha tudo).
 """
 
 from __future__ import annotations
 
 import re
 from collections.abc import Sequence
+from functools import cache, partial
+from importlib import resources
 from pathlib import Path
 
 try:
@@ -30,6 +37,7 @@ try:
         DatasetSpec,
         LakeWriter,
     )
+    from quantilica.analytics.schema import DataContract
 except ImportError as exc:
     raise ImportError(
         "camara_fetcher.lake requer o extra 'analysis': "
@@ -38,6 +46,7 @@ except ImportError as exc:
     ) from exc
 
 from quantilica.core.lake import (
+    SCHEMA_VERSION,
     DatasetDescriptor,
     Planned,
     partition_types_for,
@@ -53,14 +62,41 @@ from .constants import (
     Familia,
 )
 
-__all__ = ["SOURCE_ID", "SPECS", "CamaraConverter", "converter"]
+__all__ = ["SOURCE_ID", "SPECS", "CamaraConverter", "contrato", "converter"]
 
 SOURCE_ID = "camara"
+
+CONTRACTS_PACKAGE = "camara_fetcher"
+CONTRACTS_DIR = "contratos"
+CONTRACT_SUFFIX = ".columns.toml"
 
 _ANO_NO_NOME = re.compile(r"_(\d{4})@")
 _LEGISLATURA_NO_NOME = re.compile(r"_L(\d+)@")
 _CARIMBO = re.compile(r"@(\d{4})\d{4}")
 _EXTENSOES = frozenset({".csv", ".zip"})
+
+
+@cache
+def contrato(dataset_id: str) -> DataContract:
+    """Contrato de colunas empacotado de ``dataset_id`` (em cache).
+
+    O contrato é ``contratos/<dataset_id>.columns.toml`` dentro do pacote, lido por
+    :mod:`importlib.resources` para funcionar também a partir de um wheel.
+
+    Raises:
+        FileNotFoundError: O dataset não tem contrato empacotado.
+        ContratoInvalido: O contrato quebra as regras de um contrato tipado.
+    """
+    recurso = (
+        resources.files(CONTRACTS_PACKAGE)
+        / CONTRACTS_DIR
+        / f"{dataset_id}{CONTRACT_SUFFIX}"
+    )
+    if not recurso.is_file():
+        raise FileNotFoundError(
+            f"sem contrato de colunas empacotado para {dataset_id!r}"
+        )
+    return DataContract.from_toml(recurso.read_text(encoding="utf-8"))
 
 
 def ano_do_nome(path: Path) -> dict[str, str | int | None]:
@@ -106,21 +142,35 @@ def _spec(familia: Familia) -> DatasetSpec:
         header=True,
         decimal_comma=False,
         members="*.csv" if familia.tipo == "cota" else None,
+        contract=partial(contrato, familia.dataset_id),
         fallback=False,
+        parallel=False,
     )
 
 
 SPECS: dict[str, DatasetSpec] = {f.dataset_id: _spec(f) for f in FAMILIAS if f.r1}
 
 
+def _uma_linha(exc: BaseException, limite: int = 600) -> str:
+    """A mensagem de erro em uma linha, mantendo a coluna e os exemplos da falha.
+
+    O erro de conversão de uma coluna lista as colunas nas linhas depois da
+    primeira; ficar só com a primeira esconderia qual coluna quebrou.
+    """
+    partes = [linha.strip() for linha in str(exc).splitlines() if linha.strip()]
+    texto = " ".join(partes) if partes else repr(exc)
+    return texto if len(texto) <= limite else texto[: limite - 1] + "…"
+
+
 class CamaraConverter:
     """Converte os brutos da Câmara para o lake e diz o que cada bruto alimenta.
 
-    Não usa o ``SpecLakeConverter``: os CSVs da Câmara têm texto com quebra de
-    linha entre aspas (ementas, despachos), e o DuckDB só lê isso com
-    ``parallel=False`` (o ``DatasetSpec`` não o expressa). O resto vem do
-    ``LakeWriter``: sha256 do bruto (pelo manifesto), pulo do que já está no lake,
-    descritor e proveniência no rodapé do Parquet.
+    Não usa o ``SpecLakeConverter``: o conversor lista só a versão vigente de cada
+    arquivo lógico (``select_current``) e responde ao ``inventory``. Os CSVs da
+    Câmara têm texto com quebra de linha entre aspas (ementas, despachos), lido com
+    ``parallel=False``. O resto vem do ``LakeWriter``: sha256 do bruto (pelo
+    manifesto), pulo do que já está no lake, descritor e proveniência no rodapé do
+    Parquet; o contrato de colunas de cada dataset vem do ``DatasetSpec``.
     """
 
     source_id = SOURCE_ID
@@ -198,6 +248,7 @@ class CamaraConverter:
                 alias=spec.alias,
                 partition_keys=list(spec.partition_keys),
                 partition_types=partition_types_for(spec.partition_keys),
+                schema_version=SCHEMA_VERSION,
             )
             escritor = LakeWriter(lago / SOURCE_ID / dataset_id, descritor, force=force)
             with escritor.session():
@@ -220,6 +271,7 @@ class CamaraConverter:
                 separator=spec.separator,
                 encoding=spec.encoding,
                 header=spec.header,
+                contract=spec.resolved_contract(),
                 converter=f"{SOURCE_ID}-fetcher {self.version}",
                 quote='"',
                 escape='"',
@@ -228,9 +280,7 @@ class CamaraConverter:
                 members=spec.members,
             )
         except Exception as exc:
-            mensagem = str(exc).strip()
-            primeira = mensagem.splitlines()[0] if mensagem else repr(exc)
-            resultado.errors.append(f"{arquivo.name}: {primeira}")
+            resultado.errors.append(f"{arquivo.name}: {_uma_linha(exc)}")
             return
         if escrito.status == "skipped":
             resultado.skipped += 1

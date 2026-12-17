@@ -1,0 +1,84 @@
+# Contrato de colunas do dataset camara/votacoes-objetos.
+# Lido por camara_fetcher.lake.contrato(); descreve o CSV da Câmara dos Deputados
+# (ponto e vírgula, textos entre aspas, datas AAAA-MM-DD) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "votacoes-objetos"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_votacao"
+nome_na_fonte = ["idVotacao"]
+tipo = "string"
+obrigatoria = true
+chave_cruzamento = true
+descricao = "Código da votação, no formato <proposição ou evento>-<sequência>."
+
+[[coluna]]
+nome = "url_api_votacao"
+nome_na_fonte = ["uriVotacao"]
+tipo = "string"
+descricao = "Endereço da API de dados abertos da Câmara (v2) da votação."
+
+[[coluna]]
+nome = "data"
+nome_na_fonte = ["data"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data da votação."
+
+[[coluna]]
+nome = "descricao_resultado"
+nome_na_fonte = ["descricao"]
+tipo = "string"
+descricao = "Descrição do resultado da votação."
+
+[[coluna]]
+nome = "codigo_proposicao"
+nome_na_fonte = ["proposicao_id"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da proposição votada na API da Câmara."
+
+[[coluna]]
+nome = "url_api_proposicao"
+nome_na_fonte = ["proposicao_uri"]
+tipo = "string"
+descricao = "Endereço da API da proposição votada."
+
+[[coluna]]
+nome = "ementa_proposicao"
+nome_na_fonte = ["proposicao_ementa"]
+tipo = "string"
+descricao = "Ementa da proposição votada."
+
+[[coluna]]
+nome = "codigo_tipo_proposicao"
+nome_na_fonte = ["proposicao_codTipo"]
+tipo = "string"
+descricao = "Código do tipo da proposição votada."
+
+[[coluna]]
+nome = "sigla_tipo_proposicao"
+nome_na_fonte = ["proposicao_siglaTipo"]
+tipo = "string"
+descricao = "Sigla do tipo da proposição votada."
+
+[[coluna]]
+nome = "numero_proposicao"
+nome_na_fonte = ["proposicao_numero"]
+tipo = "int32"
+descricao = "Número da proposição votada dentro do tipo e do ano."
+
+[[coluna]]
+nome = "ano_proposicao"
+nome_na_fonte = ["proposicao_ano"]
+tipo = "int32"
+descricao = "Ano da proposição votada; vazio em parte das linhas."
+
+[[coluna]]
+nome = "titulo_proposicao"
+nome_na_fonte = ["proposicao_titulo"]
+tipo = "string"
+descricao = "Título da proposição votada (tipo, número e ano, com a proposição relacionada quando há)."

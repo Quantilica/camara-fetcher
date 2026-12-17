@@ -1,4 +1,7 @@
 ﻿"idProposicao";"uriProposicao";"idDeputadoAutor";"uriAutor";"codTipoAutor";"tipoAutor";"nomeAutor";"siglaPartidoAutor";"uriPartidoAutor";"siglaUFAutor";"ordemAssinatura";"proponente"
-"1012";"https://exemplo.invalido/uriProposicao/1";"1015";"https://exemplo.invalido/uriAutor/1";"1012";"tipoAutor 1";"nomeAutor 1";"siglaPartidoAutor 1";"https://exemplo.invalido/uriPartidoAutor/1";"siglaUFAutor 1";"1015";"1010"
-"2012";"https://exemplo.invalido/uriProposicao/2";"2015";"https://exemplo.invalido/uriAutor/2";"2012";"Ação ç ã tipoAutor";"Ação ç ã nomeAutor";"Ação ç ã siglaPartidoAutor";"https://exemplo.invalido/uriPartidoAutor/2";"Ação ç ã siglaUFAutor";"2015";"2010"
-"";"";"";"";"";"";"";"";"";"";"";""
+"1002";"https://exemplo.invalido/uriProposicao/1";"1002";"https://exemplo.invalido/uriAutor/1";"1002";"tipoAutor 1";"nomeAutor 1";"siglaPartidoAutor 1";"https://exemplo.invalido/uriPartidoAutor/1";"SP";"1006";"1"
+"007";"https://exemplo.invalido/uriProposicao/2";"007";"https://exemplo.invalido/uriAutor/2";"007";"Ação ç ã tipoAutor";"Ação ç ã nomeAutor";"Ação ç ã siglaPartidoAutor";"https://exemplo.invalido/uriPartidoAutor/2";"RJ";"0";"0"
+"3004";"https://exemplo.invalido/uriProposicao/3";"3004";"https://exemplo.invalido/uriAutor/3";"3004";"Texto com ponto e vírgula; aspas ""citadas"" e
+quebra de linha tipoAutor";"Texto com ponto e vírgula; aspas ""citadas"" e
+quebra de linha nomeAutor";"Texto com ponto e vírgula; aspas ""citadas"" e
+quebra de linha siglaPartidoAutor";"https://exemplo.invalido/uriPartidoAutor/3";"MG";"27";"1"

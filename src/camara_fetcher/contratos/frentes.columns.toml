@@ -1,0 +1,132 @@
+# Contrato de colunas do dataset camara/frentes.
+# Lido por camara_fetcher.lake.contrato(); descreve o CSV da Câmara dos Deputados
+# (ponto e vírgula, textos entre aspas, datas AAAA-MM-DD) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "frentes"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_frente"
+nome_na_fonte = ["id"]
+tipo = "string"
+obrigatoria = true
+chave_cruzamento = true
+descricao = "Código da frente parlamentar na API da Câmara."
+
+[[coluna]]
+nome = "url_api"
+nome_na_fonte = ["uri"]
+tipo = "string"
+descricao = "Endereço da API de dados abertos da Câmara (v2) da frente."
+
+[[coluna]]
+nome = "nome_frente"
+nome_na_fonte = ["titulo"]
+tipo = "string"
+descricao = "Nome da frente parlamentar."
+
+[[coluna]]
+nome = "data_criacao"
+nome_na_fonte = ["dataCriacao"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de criação da frente."
+
+[[coluna]]
+nome = "codigo_legislatura"
+nome_na_fonte = ["idLegislatura"]
+tipo = "string"
+descricao = "Número da legislatura em que a frente foi criada ou registrada."
+
+[[coluna]]
+nome = "telefone"
+nome_na_fonte = ["telefone"]
+tipo = "string"
+descricao = "Telefone de contato da frente, texto livre (formatos variados)."
+
+[[coluna]]
+nome = "email"
+nome_na_fonte = ["email"]
+tipo = "string"
+descricao = "Correio eletrônico de contato da frente."
+
+[[coluna]]
+nome = "palavras_chave"
+nome_na_fonte = ["keywords"]
+tipo = "string"
+descricao = "Palavras-chave da frente, em texto."
+
+[[coluna]]
+nome = "codigo_situacao"
+nome_na_fonte = ["idSituacao"]
+tipo = "string"
+descricao = "Código da situação da frente (vazio em todos os registros observados)."
+
+[[coluna]]
+nome = "descricao_situacao"
+nome_na_fonte = ["situacao"]
+tipo = "string"
+descricao = "Histórico ou descrição da situação da frente, texto livre e longo."
+
+[[coluna]]
+nome = "url_website"
+nome_na_fonte = ["urlWebsite"]
+tipo = "string"
+descricao = "Endereço do site da frente."
+
+[[coluna]]
+nome = "url_documento"
+nome_na_fonte = ["urlDocumento"]
+tipo = "string"
+descricao = "Endereço do documento de registro da frente no site da Câmara."
+
+[[coluna]]
+nome = "codigo_deputado_coordenador"
+nome_na_fonte = ["coordenador_id"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código na API da Câmara do deputado coordenador da frente."
+
+[[coluna]]
+nome = "url_api_coordenador"
+nome_na_fonte = ["coordenador_uri"]
+tipo = "string"
+descricao = "Endereço da API de dados abertos da Câmara (v2) do coordenador."
+
+[[coluna]]
+nome = "nome_coordenador"
+nome_na_fonte = ["coordenador_nome"]
+tipo = "string"
+descricao = "Nome parlamentar do coordenador da frente."
+
+[[coluna]]
+nome = "sigla_partido_coordenador"
+nome_na_fonte = ["coordenador_siglaPartido"]
+tipo = "string"
+descricao = "Sigla do partido do coordenador."
+
+[[coluna]]
+nome = "url_api_partido_coordenador"
+nome_na_fonte = ["coordenador_uriPartido"]
+tipo = "string"
+descricao = "Endereço da API de dados abertos da Câmara (v2) do partido do coordenador."
+
+[[coluna]]
+nome = "sigla_uf_coordenador"
+nome_na_fonte = ["coordenador_siglaUf"]
+tipo = "string"
+descricao = "Sigla da unidade da federação do coordenador."
+
+[[coluna]]
+nome = "codigo_legislatura_coordenador"
+nome_na_fonte = ["coordenador_idLegislatura"]
+tipo = "string"
+descricao = "Número da legislatura em que o coordenador exerce mandato."
+
+[[coluna]]
+nome = "url_foto_coordenador"
+nome_na_fonte = ["coordenador_urlFoto"]
+tipo = "string"
+descricao = "Endereço da foto do coordenador."

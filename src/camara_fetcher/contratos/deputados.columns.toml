@@ -1,0 +1,92 @@
+# Contrato de colunas do dataset camara/deputados.
+# Lido por camara_fetcher.lake.contrato(); descreve o CSV da Câmara dos Deputados
+# (ponto e vírgula, textos entre aspas, datas AAAA-MM-DD) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "deputados"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "url_api"
+nome_na_fonte = ["uri"]
+tipo = "string"
+obrigatoria = true
+chave_cruzamento = true
+descricao = "Endereço da API de dados abertos da Câmara (v2) do deputado; o final do endereço é o código do deputado."
+
+[[coluna]]
+nome = "nome_parlamentar"
+nome_na_fonte = ["nome"]
+tipo = "string"
+descricao = "Nome parlamentar (de urna) do deputado, como a Câmara o publica, com a caixa original."
+
+[[coluna]]
+nome = "codigo_legislatura_inicial"
+nome_na_fonte = ["idLegislaturaInicial"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Número da primeira legislatura em que o deputado exerceu mandato."
+
+[[coluna]]
+nome = "codigo_legislatura_final"
+nome_na_fonte = ["idLegislaturaFinal"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Número da última legislatura em que o deputado exerceu mandato."
+
+[[coluna]]
+nome = "nome_civil"
+nome_na_fonte = ["nomeCivil"]
+tipo = "string"
+descricao = "Nome civil completo do deputado."
+
+[[coluna]]
+nome = "cpf"
+nome_na_fonte = ["cpf"]
+tipo = "string"
+descricao = "CPF do deputado, como a fonte publica (vazio em todos os registros observados)."
+
+[[coluna]]
+nome = "sexo"
+nome_na_fonte = ["siglaSexo"]
+tipo = "string"
+descricao = "Sexo do deputado: M (masculino) ou F (feminino)."
+
+[[coluna]]
+nome = "url_rede_social"
+nome_na_fonte = ["urlRedeSocial"]
+tipo = "string"
+descricao = "Endereços das redes sociais do deputado; quando há mais de um, vêm no mesmo texto separados por vírgula."
+
+[[coluna]]
+nome = "url_website"
+nome_na_fonte = ["urlWebsite"]
+tipo = "string"
+descricao = "Endereço do site do deputado, texto livre (alguns valores não são endereços válidos)."
+
+[[coluna]]
+nome = "data_nascimento"
+nome_na_fonte = ["dataNascimento"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de nascimento do deputado."
+
+[[coluna]]
+nome = "data_falecimento"
+nome_na_fonte = ["dataFalecimento"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de falecimento do deputado; vazia quando está vivo."
+
+[[coluna]]
+nome = "sigla_uf_nascimento"
+nome_na_fonte = ["ufNascimento"]
+tipo = "string"
+descricao = "Sigla da unidade da federação de nascimento do deputado."
+
+[[coluna]]
+nome = "nome_municipio_nascimento"
+nome_na_fonte = ["municipioNascimento"]
+tipo = "string"
+descricao = "Nome do município de nascimento do deputado."

@@ -1,0 +1,110 @@
+# Contrato de colunas do dataset camara/orgaos.
+# Lido por camara_fetcher.lake.contrato(); descreve o CSV da Câmara dos Deputados
+# (ponto e vírgula, textos entre aspas, datas AAAA-MM-DD) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "orgaos"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "url_api"
+nome_na_fonte = ["uri"]
+tipo = "string"
+obrigatoria = true
+chave_cruzamento = true
+descricao = "Endereço da API de dados abertos da Câmara (v2) do órgão; o final do endereço é o código do órgão."
+
+[[coluna]]
+nome = "sigla_orgao"
+nome_na_fonte = ["sigla"]
+tipo = "string"
+descricao = "Sigla do órgão (comissão, plenário, mesa etc.)."
+
+[[coluna]]
+nome = "apelido_orgao"
+nome_na_fonte = ["apelido"]
+tipo = "string"
+descricao = "Apelido ou nome curto do órgão."
+
+[[coluna]]
+nome = "nome_orgao"
+nome_na_fonte = ["nome"]
+tipo = "string"
+descricao = "Nome completo do órgão."
+
+[[coluna]]
+nome = "nome_publicacao_orgao"
+nome_na_fonte = ["nomePublicacao"]
+tipo = "string"
+descricao = "Nome do órgão como é publicado nos documentos oficiais."
+
+[[coluna]]
+nome = "codigo_tipo_orgao"
+nome_na_fonte = ["codTipoOrgao"]
+tipo = "string"
+descricao = "Código do tipo de órgão."
+
+[[coluna]]
+nome = "descricao_tipo_orgao"
+nome_na_fonte = ["tipoOrgao"]
+tipo = "string"
+descricao = "Descrição do tipo de órgão (por exemplo Comissão Especial, Comissão Mista)."
+
+[[coluna]]
+nome = "data_hora_inicio"
+nome_na_fonte = ["dataInicio"]
+tipo = "timestamp"
+formato = "iso"
+descricao = "Data de início do órgão; a fonte publica a hora, sempre 00:00:00, sem fuso (é um dia de calendário)."
+
+[[coluna]]
+nome = "data_hora_instalacao"
+nome_na_fonte = ["dataInstalacao"]
+tipo = "timestamp"
+formato = "iso"
+descricao = "Data de instalação do órgão; a fonte publica a hora, sempre 00:00:00, sem fuso (é um dia de calendário)."
+
+[[coluna]]
+nome = "data_hora_fim"
+nome_na_fonte = ["dataFim"]
+tipo = "timestamp"
+formato = "iso"
+descricao = "Data de fim do órgão; a fonte publica a hora, sempre 00:00:00, sem fuso (é um dia de calendário)."
+
+[[coluna]]
+nome = "data_hora_fim_original"
+nome_na_fonte = ["dataFimOriginal"]
+tipo = "timestamp"
+formato = "iso"
+descricao = "Data de fim originalmente prevista para o órgão; a fonte publica a hora, sempre 00:00:00, sem fuso; vazia em todos os registros observados."
+
+[[coluna]]
+nome = "codigo_situacao"
+nome_na_fonte = ["codSituacao"]
+tipo = "string"
+descricao = "Código da situação do órgão."
+
+[[coluna]]
+nome = "descricao_situacao"
+nome_na_fonte = ["descricaoSituacao"]
+tipo = "string"
+descricao = "Descrição da situação do órgão (por exemplo Extinta, Instalada)."
+
+[[coluna]]
+nome = "nome_casa"
+nome_na_fonte = ["casa"]
+tipo = "string"
+descricao = "Casa legislativa do órgão (Câmara dos Deputados ou Congresso Nacional)."
+
+[[coluna]]
+nome = "sala"
+nome_na_fonte = ["sala"]
+tipo = "string"
+descricao = "Local (sala) onde o órgão se reúne, texto livre."
+
+[[coluna]]
+nome = "url_website"
+nome_na_fonte = ["urlWebsite"]
+tipo = "string"
+descricao = "Endereço do site do órgão; vazio em todos os registros observados."

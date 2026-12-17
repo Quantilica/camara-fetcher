@@ -1,0 +1,84 @@
+# Contrato de colunas do dataset camara/votacoes-votos.
+# Lido por camara_fetcher.lake.contrato(); descreve o CSV da Câmara dos Deputados
+# (ponto e vírgula, textos entre aspas, datas AAAA-MM-DD) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "votacoes-votos"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_votacao"
+nome_na_fonte = ["idVotacao"]
+tipo = "string"
+obrigatoria = true
+chave_cruzamento = true
+descricao = "Código da votação, no formato <proposição ou evento>-<sequência>."
+
+[[coluna]]
+nome = "url_api_votacao"
+nome_na_fonte = ["uriVotacao"]
+tipo = "string"
+descricao = "Endereço da API de dados abertos da Câmara (v2) da votação."
+
+[[coluna]]
+nome = "data_hora_voto"
+nome_na_fonte = ["dataHoraVoto"]
+tipo = "timestamp"
+formato = "iso"
+descricao = "Data e hora do voto, no horário de Brasília da fonte, sem conversão."
+
+[[coluna]]
+nome = "voto"
+nome_na_fonte = ["voto"]
+tipo = "string"
+descricao = "Voto do deputado: Sim, Não, Obstrução, Abstenção ou Artigo 17."
+
+[[coluna]]
+nome = "codigo_deputado"
+nome_na_fonte = ["deputado_id"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do deputado na API da Câmara."
+
+[[coluna]]
+nome = "url_api_deputado"
+nome_na_fonte = ["deputado_uri"]
+tipo = "string"
+descricao = "Endereço da API de dados abertos da Câmara (v2) do deputado."
+
+[[coluna]]
+nome = "nome_deputado"
+nome_na_fonte = ["deputado_nome"]
+tipo = "string"
+descricao = "Nome parlamentar do deputado."
+
+[[coluna]]
+nome = "sigla_partido"
+nome_na_fonte = ["deputado_siglaPartido"]
+tipo = "string"
+descricao = "Sigla do partido do deputado na data da votação."
+
+[[coluna]]
+nome = "url_api_partido"
+nome_na_fonte = ["deputado_uriPartido"]
+tipo = "string"
+descricao = "Endereço da API do partido do deputado."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["deputado_siglaUf"]
+tipo = "string"
+descricao = "Sigla da unidade da federação do deputado."
+
+[[coluna]]
+nome = "codigo_legislatura"
+nome_na_fonte = ["deputado_idLegislatura"]
+tipo = "string"
+descricao = "Número da legislatura em que o deputado votou."
+
+[[coluna]]
+nome = "url_foto_deputado"
+nome_na_fonte = ["deputado_urlFoto"]
+tipo = "string"
+descricao = "Endereço da foto do deputado."

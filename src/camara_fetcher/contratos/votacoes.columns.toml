@@ -1,0 +1,141 @@
+# Contrato de colunas do dataset camara/votacoes.
+# Lido por camara_fetcher.lake.contrato(); descreve o CSV da Câmara dos Deputados
+# (ponto e vírgula, textos entre aspas, datas AAAA-MM-DD) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "votacoes"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_votacao"
+nome_na_fonte = ["id"]
+tipo = "string"
+obrigatoria = true
+chave_cruzamento = true
+descricao = "Código da votação, no formato <proposição ou evento>-<sequência>."
+
+[[coluna]]
+nome = "url_api"
+nome_na_fonte = ["uri"]
+tipo = "string"
+descricao = "Endereço da API de dados abertos da Câmara (v2) da votação."
+
+[[coluna]]
+nome = "data"
+nome_na_fonte = ["data"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data da votação."
+
+[[coluna]]
+nome = "data_hora_registro"
+nome_na_fonte = ["dataHoraRegistro"]
+tipo = "timestamp"
+formato = "iso"
+descricao = "Data e hora do registro da votação, no horário de Brasília da fonte, sem conversão."
+
+[[coluna]]
+nome = "codigo_orgao"
+nome_na_fonte = ["idOrgao"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código do órgão em que houve a votação."
+
+[[coluna]]
+nome = "url_api_orgao"
+nome_na_fonte = ["uriOrgao"]
+tipo = "string"
+descricao = "Endereço da API do órgão."
+
+[[coluna]]
+nome = "sigla_orgao"
+nome_na_fonte = ["siglaOrgao"]
+tipo = "string"
+descricao = "Sigla do órgão (PLEN, comissões etc.)."
+
+[[coluna]]
+nome = "codigo_evento"
+nome_na_fonte = ["idEvento"]
+tipo = "string"
+descricao = "Código do evento (sessão ou reunião); 0 quando a votação não tem evento."
+
+[[coluna]]
+nome = "url_api_evento"
+nome_na_fonte = ["uriEvento"]
+tipo = "string"
+descricao = "Endereço da API do evento; vazio quando não há evento."
+
+[[coluna]]
+nome = "foi_aprovada"
+nome_na_fonte = ["aprovacao"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Verdadeiro quando a votação aprovou a matéria; vazio quando a fonte não informa o resultado."
+
+[[coluna]]
+nome = "quantidade_votos_sim"
+nome_na_fonte = ["votosSim"]
+tipo = "int32"
+unidade = "votos"
+descricao = "Votos favoráveis; 0 nas votações simbólicas, sem painel."
+
+[[coluna]]
+nome = "quantidade_votos_nao"
+nome_na_fonte = ["votosNao"]
+tipo = "int32"
+unidade = "votos"
+descricao = "Votos contrários; 0 nas votações simbólicas, sem painel."
+
+[[coluna]]
+nome = "quantidade_votos_outros"
+nome_na_fonte = ["votosOutros"]
+tipo = "int32"
+unidade = "votos"
+descricao = "Abstenções e outros votos; 0 nas votações simbólicas, sem painel."
+
+[[coluna]]
+nome = "descricao_resultado"
+nome_na_fonte = ["descricao"]
+tipo = "string"
+descricao = "Descrição do resultado da votação."
+
+[[coluna]]
+nome = "data_hora_ultima_abertura"
+nome_na_fonte = ["ultimaAberturaVotacao_dataHoraRegistro"]
+tipo = "timestamp"
+formato = "iso"
+descricao = "Data e hora do registro da última abertura de votação, no horário de Brasília da fonte, sem conversão."
+
+[[coluna]]
+nome = "descricao_ultima_abertura"
+nome_na_fonte = ["ultimaAberturaVotacao_descricao"]
+tipo = "string"
+descricao = "Descrição da última abertura de votação."
+
+[[coluna]]
+nome = "data_hora_ultima_apresentacao"
+nome_na_fonte = ["ultimaApresentacaoProposicao_dataHoraRegistro"]
+tipo = "timestamp"
+formato = "iso"
+descricao = "Data e hora do registro da última apresentação de proposição à votação, no horário de Brasília da fonte, sem conversão."
+
+[[coluna]]
+nome = "descricao_ultima_apresentacao"
+nome_na_fonte = ["ultimaApresentacaoProposicao_descricao"]
+tipo = "string"
+descricao = "Descrição da última apresentação de proposição à votação (texto longo, às vezes um parecer)."
+
+[[coluna]]
+nome = "codigo_proposicao_ultima_apresentacao"
+nome_na_fonte = ["ultimaApresentacaoProposicao_idProposicao"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código da proposição da última apresentação; 0 quando não há."
+
+[[coluna]]
+nome = "url_api_proposicao_ultima_apresentacao"
+nome_na_fonte = ["ultimaApresentacaoProposicao_uriProposicao"]
+tipo = "string"
+descricao = "Endereço da API da proposição da última apresentação."

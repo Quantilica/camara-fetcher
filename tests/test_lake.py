@@ -4,8 +4,6 @@ from __future__ import annotations
 
 import csv
 import io
-import re
-import unicodedata
 from pathlib import Path
 
 import polars as pl
@@ -14,17 +12,11 @@ from quantilica.analytics.lake import check_dataset
 from quantilica.core.lake import Planned, converter_inventory
 
 from camara_fetcher.constants import FAMILIAS
-from camara_fetcher.lake import SOURCE_ID, SPECS, converter
+from camara_fetcher.lake import SOURCE_ID, SPECS, contrato, converter
 
 from .conftest import construir_bruto, fixture_csv
 
 R1 = [f for f in FAMILIAS if f.r1]
-
-
-def normalizar(nome: str) -> str:
-    """O nome de coluna do lake: ASCII, minúsculo, ``_`` no lugar de símbolos."""
-    texto = unicodedata.normalize("NFKD", nome).encode("ascii", "ignore").decode()
-    return re.sub(r"[^0-9a-zA-Z]+", "_", texto).strip("_").lower()
 
 
 def _parquets(lake: Path, dataset_id: str) -> list[Path]:
@@ -70,9 +62,9 @@ def test_dataset_desconhecido_e_erro_e_pasta_vazia_nao(tmp_path: Path) -> None:
 def test_fidelidade_lake_igual_ao_bruto(familia, tmp_path: Path) -> None:
     """Nenhuma coluna some nem muda de valor (lake = bruto, mais as partições).
 
-    Os nomes saem normalizados pelo lake. A única troca de nome é a do conversor
-    do lake para coluna da fonte que se chama como a partição: ``ano`` vira
-    ``ano_dado``.
+    Cada coluna do CSV tem uma do contrato: as de texto saem iguais ao bruto (o
+    campo vazio vira nulo), as tipadas têm nulo só onde o bruto é vazio. A coluna
+    que é a própria partição (``ano`` da cota) não é gravada no Parquet.
     """
     raw = construir_bruto(tmp_path / "raw")
     lake = tmp_path / "lake"
@@ -88,12 +80,20 @@ def test_fidelidade_lake_igual_ao_bruto(familia, tmp_path: Path) -> None:
     linhas = list(leitor)
     assert frame.height == len(linhas) == 3
 
-    esperado = [normalizar(c) for c in cabecalho]
-    colunas = [("ano_dado" if c == "ano" else c) for c in esperado]
-    assert frame.columns == colunas
-    for coluna, nome in zip(cabecalho, colunas, strict=True):
+    particoes = set(SPECS[familia.dataset_id].partition_keys)
+    campos = contrato(familia.dataset_id).fields
+    assert len(campos) == len(cabecalho)
+    esperadas = [f.name for f in campos if f.name not in particoes]
+    assert frame.columns == esperadas
+    for campo, coluna in zip(campos, cabecalho, strict=True):
+        if campo.name in particoes:
+            continue
         origem = [linha[cabecalho.index(coluna)] or None for linha in linhas]
-        assert frame[nome].to_list() == origem, coluna
+        if campo.tipo == "string":
+            assert frame[campo.name].to_list() == origem, coluna
+        else:
+            nulos = [valor is None for valor in origem]
+            assert frame[campo.name].is_null().to_list() == nulos, coluna
 
 
 def test_particoes_por_tipo_de_arquivo(tmp_path: Path) -> None:

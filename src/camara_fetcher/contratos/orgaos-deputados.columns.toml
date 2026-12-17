@@ -1,0 +1,79 @@
+# Contrato de colunas do dataset camara/orgaos-deputados.
+# Lido por camara_fetcher.lake.contrato(); descreve o CSV da Câmara dos Deputados
+# (ponto e vírgula, textos entre aspas, datas AAAA-MM-DD) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "orgaos-deputados"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "url_api_orgao"
+nome_na_fonte = ["uriOrgao"]
+tipo = "string"
+obrigatoria = true
+chave_cruzamento = true
+descricao = "Endereço da API de dados abertos da Câmara (v2) do órgão."
+
+[[coluna]]
+nome = "sigla_orgao"
+nome_na_fonte = ["siglaOrgao"]
+tipo = "string"
+descricao = "Sigla do órgão."
+
+[[coluna]]
+nome = "nome_orgao"
+nome_na_fonte = ["nomeOrgao"]
+tipo = "string"
+descricao = "Nome completo do órgão."
+
+[[coluna]]
+nome = "nome_publicacao_orgao"
+nome_na_fonte = ["nomePublicacaoOrgao"]
+tipo = "string"
+descricao = "Nome do órgão como é publicado nos documentos oficiais."
+
+[[coluna]]
+nome = "url_api_deputado"
+nome_na_fonte = ["uriDeputado"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Endereço da API de dados abertos da Câmara (v2) do deputado."
+
+[[coluna]]
+nome = "nome_deputado"
+nome_na_fonte = ["nomeDeputado"]
+tipo = "string"
+descricao = "Nome parlamentar do deputado."
+
+[[coluna]]
+nome = "sigla_partido"
+nome_na_fonte = ["siglaPartido"]
+tipo = "string"
+descricao = "Sigla do partido do deputado; vazia quando a fonte não a informa."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["siglaUF"]
+tipo = "string"
+descricao = "Sigla da unidade da federação do deputado; vazia quando a fonte não a informa."
+
+[[coluna]]
+nome = "cargo"
+nome_na_fonte = ["cargo"]
+tipo = "string"
+descricao = "Cargo do deputado no órgão (Titular, Suplente, Presidente, 1º Vice-Presidente etc.)."
+
+[[coluna]]
+nome = "data_inicio"
+nome_na_fonte = ["dataInicio"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de início da participação do deputado no órgão."
+
+[[coluna]]
+nome = "data_fim"
+nome_na_fonte = ["dataFim"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de fim da participação do deputado no órgão; vazia quando continua."

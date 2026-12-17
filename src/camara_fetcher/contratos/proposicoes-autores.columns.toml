@@ -1,0 +1,85 @@
+# Contrato de colunas do dataset camara/proposicoes-autores.
+# Lido por camara_fetcher.lake.contrato(); descreve o CSV da Câmara dos Deputados
+# (ponto e vírgula, textos entre aspas, datas AAAA-MM-DD) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "proposicoes-autores"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_proposicao"
+nome_na_fonte = ["idProposicao"]
+tipo = "string"
+obrigatoria = true
+chave_cruzamento = true
+descricao = "Código da proposição na API da Câmara; se repete uma vez por autor."
+
+[[coluna]]
+nome = "url_api_proposicao"
+nome_na_fonte = ["uriProposicao"]
+tipo = "string"
+descricao = "Endereço da API de dados abertos da Câmara (v2) da proposição."
+
+[[coluna]]
+nome = "codigo_deputado_autor"
+nome_na_fonte = ["idDeputadoAutor"]
+tipo = "string"
+chave_cruzamento = true
+descricao = "Código na API da Câmara do deputado autor; vazio quando o autor não é deputado."
+
+[[coluna]]
+nome = "url_api_autor"
+nome_na_fonte = ["uriAutor"]
+tipo = "string"
+descricao = "Endereço da API do autor (deputado, órgão ou outra entidade)."
+
+[[coluna]]
+nome = "codigo_tipo_autor"
+nome_na_fonte = ["codTipoAutor"]
+tipo = "string"
+descricao = "Código do tipo de autor."
+
+[[coluna]]
+nome = "descricao_tipo_autor"
+nome_na_fonte = ["tipoAutor"]
+tipo = "string"
+descricao = "Descrição do tipo de autor (Deputado(a), Senador(a), Órgão do Poder Executivo etc.)."
+
+[[coluna]]
+nome = "nome_autor"
+nome_na_fonte = ["nomeAutor"]
+tipo = "string"
+descricao = "Nome do autor."
+
+[[coluna]]
+nome = "sigla_partido_autor"
+nome_na_fonte = ["siglaPartidoAutor"]
+tipo = "string"
+descricao = "Sigla do partido do autor, quando é parlamentar."
+
+[[coluna]]
+nome = "url_api_partido_autor"
+nome_na_fonte = ["uriPartidoAutor"]
+tipo = "string"
+descricao = "Endereço da API do partido do autor."
+
+[[coluna]]
+nome = "sigla_uf"
+nome_na_fonte = ["siglaUFAutor"]
+tipo = "string"
+descricao = "Sigla da unidade da federação do autor, quando é parlamentar."
+
+[[coluna]]
+nome = "ordem_assinatura"
+nome_na_fonte = ["ordemAssinatura"]
+tipo = "int32"
+descricao = "Posição do autor na ordem de assinatura da proposição."
+
+[[coluna]]
+nome = "e_proponente"
+nome_na_fonte = ["proponente"]
+tipo = "bool"
+verdadeiro = ["1"]
+falso = ["0"]
+descricao = "Verdadeiro quando o autor é o proponente (primeiro signatário) da proposição."

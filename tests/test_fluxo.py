@@ -15,9 +15,9 @@ from pathlib import Path
 import pytest
 from quantilica.analytics.lake import LakeWriter
 from quantilica.core.http import HttpClient
-from quantilica.core.lake import DatasetDescriptor
+from quantilica.core.lake import SCHEMA_VERSION, DatasetDescriptor
 
-from camara_fetcher.lake import converter
+from camara_fetcher.lake import contrato, converter
 from camara_fetcher.plugin import (
     JANELA_VERIFICACAO,
     RAZAO_RECENTE,
@@ -103,9 +103,12 @@ def test_segunda_execucao_sobre_arquivo_regerado_e_skipped(
         alias="votacoes",
         partition_keys=["ano"],
         partition_types={"ano": "int"},
+        schema_version=SCHEMA_VERSION,
     )
     escritor = LakeWriter(lake / "camara" / "votacoes", descritor)
-    assert escritor.is_current(caminho2, partitions={"ano": 2024})
+    assert escritor.is_current(
+        caminho2, partitions={"ano": 2024}, contract=contrato("votacoes")
+    )
 
 
 def test_dado_que_mudou_guarda_as_duas_versoes_e_reconverte(

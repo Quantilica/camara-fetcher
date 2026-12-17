@@ -1,0 +1,52 @@
+# Contrato de colunas do dataset camara/votacoes-orientacoes.
+# Lido por camara_fetcher.lake.contrato(); descreve o CSV da Câmara dos Deputados
+# (ponto e vírgula, textos entre aspas, datas AAAA-MM-DD) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "votacoes-orientacoes"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_votacao"
+nome_na_fonte = ["idVotacao"]
+tipo = "string"
+obrigatoria = true
+chave_cruzamento = true
+descricao = "Código da votação, no formato <proposição ou evento>-<sequência>."
+
+[[coluna]]
+nome = "url_api_votacao"
+nome_na_fonte = ["uriVotacao"]
+tipo = "string"
+descricao = "Endereço da API de dados abertos da Câmara (v2) da votação."
+
+[[coluna]]
+nome = "sigla_orgao"
+nome_na_fonte = ["siglaOrgao"]
+tipo = "string"
+descricao = "Sigla do órgão em que houve a votação."
+
+[[coluna]]
+nome = "descricao_resultado"
+nome_na_fonte = ["descricao"]
+tipo = "string"
+descricao = "Descrição do resultado da votação."
+
+[[coluna]]
+nome = "sigla_bancada"
+nome_na_fonte = ["siglaBancada"]
+tipo = "string"
+descricao = "Sigla da bancada (partido, bloco, governo, maioria, minoria etc.) que orientou o voto."
+
+[[coluna]]
+nome = "url_api_bancada"
+nome_na_fonte = ["uriBancada"]
+tipo = "string"
+descricao = "Endereço da API da bancada, quando é um partido ou bloco cadastrado."
+
+[[coluna]]
+nome = "orientacao"
+nome_na_fonte = ["orientacao"]
+tipo = "string"
+descricao = "Orientação da bancada: Sim, Não, Liberado, Obstrução etc."

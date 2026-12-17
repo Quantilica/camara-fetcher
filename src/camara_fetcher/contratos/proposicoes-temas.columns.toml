@@ -1,0 +1,52 @@
+# Contrato de colunas do dataset camara/proposicoes-temas.
+# Lido por camara_fetcher.lake.contrato(); descreve o CSV da Câmara dos Deputados
+# (ponto e vírgula, textos entre aspas, datas AAAA-MM-DD) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "proposicoes-temas"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "url_api_proposicao"
+nome_na_fonte = ["uriProposicao"]
+tipo = "string"
+obrigatoria = true
+chave_cruzamento = true
+descricao = "Endereço da API de dados abertos da Câmara (v2) da proposição."
+
+[[coluna]]
+nome = "sigla_tipo"
+nome_na_fonte = ["siglaTipo"]
+tipo = "string"
+descricao = "Sigla do tipo de proposição."
+
+[[coluna]]
+nome = "numero_proposicao"
+nome_na_fonte = ["numero"]
+tipo = "int32"
+descricao = "Número da proposição dentro do tipo e do ano."
+
+[[coluna]]
+nome = "ano_proposicao"
+nome_na_fonte = ["ano"]
+tipo = "int32"
+descricao = "Ano da proposição."
+
+[[coluna]]
+nome = "codigo_tema"
+nome_na_fonte = ["codTema"]
+tipo = "string"
+descricao = "Código do tema na tabela da Câmara."
+
+[[coluna]]
+nome = "nome_tema"
+nome_na_fonte = ["tema"]
+tipo = "string"
+descricao = "Nome do tema da proposição."
+
+[[coluna]]
+nome = "relevancia"
+nome_na_fonte = ["relevancia"]
+tipo = "int32"
+descricao = "Grau de relevância do tema para a proposição (0 a 3)."

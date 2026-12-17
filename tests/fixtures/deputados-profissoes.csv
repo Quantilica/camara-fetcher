@@ -1,5 +1,5 @@
 ﻿"uri";"id";"dataHora";"codTipoProfissao";"titulo"
-"https://exemplo.invalido/uri/1";"1002";"2024-01-11";"1016";"titulo 1"
-"https://exemplo.invalido/uri/2";"2002";"2024-02-12";"2016";"Texto com ponto e vírgula; aspas ""citadas"" e
-quebra de linha (titulo)"
-"";"3002";"";"";""
+"https://exemplo.invalido/uri/1";"1002";"2024-01-11T10:20:30";"1002";"titulo 1"
+"https://exemplo.invalido/uri/2";"007";"2024-02-12T23:59:59";"007";"Ação ç ã titulo"
+"https://exemplo.invalido/uri/3";"3004";"1999-12-31T00:00:00";"3004";"Texto com ponto e vírgula; aspas ""citadas"" e
+quebra de linha titulo"

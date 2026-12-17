@@ -1,0 +1,43 @@
+# Contrato de colunas do dataset camara/legislaturas.
+# Lido por camara_fetcher.lake.contrato(); descreve o CSV da Câmara dos Deputados
+# (ponto e vírgula, textos entre aspas, datas AAAA-MM-DD) e o Parquet tipado que o conversor grava.
+
+[dataset]
+id = "legislaturas"
+contract_version = 2
+colunas_extras = "erro"
+
+[[coluna]]
+nome = "codigo_legislatura"
+nome_na_fonte = ["idLegislatura"]
+tipo = "string"
+obrigatoria = true
+chave_cruzamento = true
+descricao = "Número da legislatura (1 a 58), como a Câmara o publica."
+
+[[coluna]]
+nome = "url_api"
+nome_na_fonte = ["uri"]
+tipo = "string"
+descricao = "Endereço da API de dados abertos da Câmara (v2) desta legislatura."
+
+[[coluna]]
+nome = "data_inicio"
+nome_na_fonte = ["dataInicio"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de início da legislatura."
+
+[[coluna]]
+nome = "data_fim"
+nome_na_fonte = ["dataFim"]
+tipo = "date"
+formato = "ymd"
+descricao = "Data de fim da legislatura."
+
+[[coluna]]
+nome = "ano_eleicao"
+nome_na_fonte = ["anoEleicao"]
+tipo = "int32"
+unidade = "ano"
+descricao = "Ano da eleição que elegeu os deputados da legislatura."
