@@ -5,7 +5,7 @@ Todas as alterações notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
-## [Não lançado]
+## [0.2.0] - 2026-12-28
 
 ### Adicionado
 
@@ -15,10 +15,15 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 - **BREAKING (para quem lê o lake): o Parquet passa a ser tipado e os nomes das colunas mudam** (`contract_version` 2, `quantilica.schema_version` 2). Datas viram `date`, instantes viram `timestamp` (sem fuso), contagens viram `int32`, os valores em reais da cota viram `decimal` e os indicadores `0`/`1` viram lógicos; códigos, endereços e textos continuam `string`. Exemplos de nomes: `idorgao` → `codigo_orgao`, `uriorgao` → `url_api_orgao`, `votossim` → `quantidade_votos_sim`, `aprovacao` → `foi_aprovada`, `vlrliquido` → `valor_liquido`, `txtcnpjcpf` → `cnpj_cpf_fornecedor`, `datanascimento` → `data_nascimento`. A coluna `ano` das proposições (que o lake gravava como `ano_dado`) passa a se chamar `ano_proposicao`, e `numano` da cota, igual à partição, deixa de ser gravada. Um lake gerado por versões anteriores precisa ser reconstruído (`convert --force` não basta: misturaria colunas antigas e novas).
 - Uma coluna do CSV que o contrato não declara faz a conversão do arquivo falhar, com o nome da coluna na mensagem; antes ela era gravada como texto.
-- O extra `analysis` passa a depender de um `quantilica-analytics` (e de um `quantilica-core`) com contrato de colunas tipado (`DataContract.from_toml`, `DatasetSpec(contract=)`, `SCHEMA_VERSION`); os pisos de versão são fixados na release.
+- O extra `analysis` passa a depender de um `quantilica-analytics` (e de um `quantilica-core`) com contrato de colunas tipado (`DataContract.from_toml`, `DatasetSpec(contract=)`, `SCHEMA_VERSION`): os pisos são `quantilica-analytics>=0.22.1` (era 0.18.1) e `quantilica-core>=0.36.0` (era 0.30.0).
 - A mensagem de erro de conversão de um arquivo passa a ter todas as linhas do erro do motor (antes, só a primeira), para que a coluna que falhou apareça.
 - Os dados de teste em `tests/fixtures/` passam a ter valores no formato real (datas, números, indicadores), em vez de texto de preenchimento.
 - `ano_inicio` e `ano_fim` (ocupações dos deputados) ficam como texto, porque a fonte mistura ano com anotações (`1979e1983`); as datas dos órgãos ficam como `timestamp`, porque a fonte publica `AAAA-MM-DDT00:00:00`.
+- `valor_documento` da cota parlamentar é `decimal(18,6)`: a fonte traz de 4 a 6 casas decimais em documentos de 2013 a 2015. A descrição da data de emissão diz que a hora só é real a partir de 2019.
+- O índice próprio do pacote passa a vir antes do PyPI na resolução do `uv`: o que o índice hospeda vem só dele (um homônimo registrado no PyPI não é escolhido) e o que ele não hospeda cai no PyPI.
+- Publicação: a tag precisa ser a versão do `pyproject.toml` e a suíte (matriz completa, `pyright` bloqueante) tem de passar antes de compilar e publicar.
+- CI: o push e o PR rodam Python 3.12 e 3.14 (a matriz completa, com o 3.13, fica na tag e no agendamento) e o `pyright` passa a reprovar; o `ruff` ganha teto de complexidade (o código que já passava do limite fica listado e a lista só diminui); os hooks de `pre-commit` e `pre-push` usam o `ruff` já instalado, sem `uv run`.
+- README e `docs/README.md` descrevem o Parquet tipado e o contrato de colunas.
 
 ### Corrigido
 
