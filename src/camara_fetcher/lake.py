@@ -27,8 +27,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Sequence
-from functools import cache, partial
-from importlib import resources
+from functools import partial
 from pathlib import Path
 
 try:
@@ -37,6 +36,7 @@ try:
         DatasetSpec,
         LakeWriter,
     )
+    from quantilica.analytics.lake_comum import load_packaged_contract, one_line
     from quantilica.analytics.schema import DataContract
 except ImportError as exc:
     raise ImportError(
@@ -67,8 +67,8 @@ __all__ = ["SOURCE_ID", "SPECS", "CamaraConverter", "contrato", "converter"]
 SOURCE_ID = "camara"
 
 CONTRACTS_PACKAGE = "camara_fetcher"
-CONTRACTS_DIR = "contratos"
-CONTRACT_SUFFIX = ".columns.toml"
+# Corte, em caracteres, da mensagem de erro de um arquivo no relatório da conversão.
+ERROR_LIMIT = 600
 
 _ANO_NO_NOME = re.compile(r"_(\d{4})@")
 _LEGISLATURA_NO_NOME = re.compile(r"_L(\d+)@")
@@ -76,7 +76,6 @@ _CARIMBO = re.compile(r"@(\d{4})\d{4}")
 _EXTENSOES = frozenset({".csv", ".zip"})
 
 
-@cache
 def contrato(dataset_id: str) -> DataContract:
     """Contrato de colunas empacotado de ``dataset_id`` (em cache).
 
@@ -87,16 +86,7 @@ def contrato(dataset_id: str) -> DataContract:
         FileNotFoundError: O dataset não tem contrato empacotado.
         ContratoInvalido: O contrato quebra as regras de um contrato tipado.
     """
-    recurso = (
-        resources.files(CONTRACTS_PACKAGE)
-        / CONTRACTS_DIR
-        / f"{dataset_id}{CONTRACT_SUFFIX}"
-    )
-    if not recurso.is_file():
-        raise FileNotFoundError(
-            f"sem contrato de colunas empacotado para {dataset_id!r}"
-        )
-    return DataContract.from_toml(recurso.read_text(encoding="utf-8"))
+    return load_packaged_contract(CONTRACTS_PACKAGE, dataset_id)
 
 
 def ano_do_nome(path: Path) -> dict[str, str | int | None]:
@@ -149,17 +139,6 @@ def _spec(familia: Familia) -> DatasetSpec:
 
 
 SPECS: dict[str, DatasetSpec] = {f.dataset_id: _spec(f) for f in FAMILIAS if f.r1}
-
-
-def _uma_linha(exc: BaseException, limite: int = 600) -> str:
-    """A mensagem de erro em uma linha, mantendo a coluna e os exemplos da falha.
-
-    O erro de conversão de uma coluna lista as colunas nas linhas depois da
-    primeira; ficar só com a primeira esconderia qual coluna quebrou.
-    """
-    partes = [linha.strip() for linha in str(exc).splitlines() if linha.strip()]
-    texto = " ".join(partes) if partes else repr(exc)
-    return texto if len(texto) <= limite else texto[: limite - 1] + "…"
 
 
 class CamaraConverter:
@@ -280,7 +259,7 @@ class CamaraConverter:
                 members=spec.members,
             )
         except Exception as exc:
-            resultado.errors.append(f"{arquivo.name}: {_uma_linha(exc)}")
+            resultado.errors.append(f"{arquivo.name}: {one_line(exc, ERROR_LIMIT)}")
             return
         if escrito.status == "skipped":
             resultado.skipped += 1
