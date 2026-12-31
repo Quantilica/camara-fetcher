@@ -259,7 +259,7 @@ def test_check_ano_fechado_depois_de_30_dias_confere_o_conteudo(
 
 
 def test_check_ano_corrente_baixa_toda_noite(fonte: Fonte, app, tmp_path: Path) -> None:
-    # o ano corrente é o do check, um dia depois: em 31/12 a coleta é do ano anterior
+    # o ano corrente é o do check, um dia depois: em 31/12 a coleta é do ano seguinte
     ano = (app.relogio["agora"] + dt.timedelta(days=1)).year
     entrada = _coletado(fonte, tmp_path, ano)
     app.avancar(1)
