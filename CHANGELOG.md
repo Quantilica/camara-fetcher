@@ -5,6 +5,12 @@ Todas as alterações notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Alterado
+
+- A conversão para o lake (`SpecLakeConverter`) passa a vir do `quantilica-analytics`; o que chega ao lake não muda. O extra `analysis` passa a exigir `quantilica-analytics>=0.32.0`. Um arquivo de outro formato posto à mão na pasta de um dataset (nem CSV nem ZIP) também passa a ser considerado pela conversão.
+
 ## [0.2.1] - 2026-12-29
 
 ### Alterado

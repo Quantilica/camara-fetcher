@@ -47,7 +47,8 @@ analysis = [
     # DatasetSpec(contract=)), que chegou na 0.22.0; a 0.22.1 corrige o piso do
     # quantilica-core (0.36.0) e do polars (1.37.0) que a 0.22.0 declarava.
     # 0.25.0: quantilica.analytics.lake_comum (load_packaged_contract, one_line).
-    "quantilica-analytics>=0.25.0",
+    # 0.32.0: SpecLakeConverter que só lê a pasta do dataset.
+    "quantilica-analytics>=0.32.0",
 ]
 
 [project.urls]
