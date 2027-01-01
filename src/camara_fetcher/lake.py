@@ -26,17 +26,15 @@ Câmara os publica (o fetcher espelha tudo).
 from __future__ import annotations
 
 import re
-from collections.abc import Sequence
 from functools import partial
 from pathlib import Path
 
 try:
     from quantilica.analytics.lake import (
-        ConvertResult,
         DatasetSpec,
-        LakeWriter,
+        SpecLakeConverter,
     )
-    from quantilica.analytics.lake_comum import load_packaged_contract, one_line
+    from quantilica.analytics.lake_comum import load_packaged_contract
     from quantilica.analytics.schema import DataContract
 except ImportError as exc:
     raise ImportError(
@@ -46,10 +44,7 @@ except ImportError as exc:
     ) from exc
 
 from quantilica.core.lake import (
-    SCHEMA_VERSION,
-    DatasetDescriptor,
     Planned,
-    partition_types_for,
     select_current,
 )
 
@@ -67,8 +62,6 @@ __all__ = ["SOURCE_ID", "SPECS", "CamaraConverter", "contrato", "converter"]
 SOURCE_ID = "camara"
 
 CONTRACTS_PACKAGE = "camara_fetcher"
-# Corte, em caracteres, da mensagem de erro de um arquivo no relatório da conversão.
-ERROR_LIMIT = 600
 
 _ANO_NO_NOME = re.compile(r"_(\d{4})@")
 _LEGISLATURA_NO_NOME = re.compile(r"_L(\d+)@")
@@ -135,32 +128,22 @@ def _spec(familia: Familia) -> DatasetSpec:
         contract=partial(contrato, familia.dataset_id),
         fallback=False,
         parallel=False,
+        quote='"',
+        escape='"',
     )
 
 
 SPECS: dict[str, DatasetSpec] = {f.dataset_id: _spec(f) for f in FAMILIAS if f.r1}
 
 
-class CamaraConverter:
-    """Converte os brutos da Câmara para o lake e diz o que cada bruto alimenta.
+class CamaraConverter(SpecLakeConverter):
+    """Conversor por especificação, com o inventário do bruto.
 
-    Não usa o ``SpecLakeConverter``: o conversor lista só a versão vigente de cada
-    arquivo lógico (``select_current``) e responde ao ``inventory``. Os CSVs da
-    Câmara têm texto com quebra de linha entre aspas (ementas, despachos), lido com
-    ``parallel=False``. O resto vem do ``LakeWriter``: sha256 do bruto (pelo
-    manifesto), pulo do que já está no lake, descritor e proveniência no rodapé do
-    Parquet; o contrato de colunas de cada dataset vem do ``DatasetSpec``.
+    A conversão é a do ``SpecLakeConverter``: só a versão vigente de cada arquivo
+    lógico gera Parquet, e o que já está no lake é pulado. Os CSVs da Câmara têm
+    texto com quebra de linha entre aspas (ementas, despachos), lido com
+    ``parallel=False``.
     """
-
-    source_id = SOURCE_ID
-
-    def __init__(self, specs: dict[str, DatasetSpec], *, version: str) -> None:
-        self.specs = dict(specs)
-        self.version = version
-
-    def datasets(self) -> list[str]:
-        """Ids dos datasets que o conversor grava no lake."""
-        return list(self.specs)
 
     def _arquivos(self, pasta: Path) -> list[Path]:
         return [
@@ -195,76 +178,5 @@ class CamaraConverter:
                     planejado.append(Planned(arquivo, skip_reason="superado"))
         return planejado
 
-    def convert(
-        self,
-        input_dir: Path | str,
-        lake_dir: Path | str,
-        *,
-        datasets: Sequence[str] | None = None,
-        force: bool = False,
-    ) -> ConvertResult:
-        """Converte a versão vigente de cada bruto; o que já está no lake é pulado."""
-        resultado = ConvertResult()
-        raiz, lago = Path(input_dir), Path(lake_dir)
-        if not raiz.is_dir():
-            resultado.errors.append(f"diretório '{raiz}' não existe")
-            return resultado
-        pedidos = list(datasets) if datasets is not None else list(self.specs)
-        for nome in pedidos:
-            if nome not in self.specs:
-                resultado.errors.append(f"dataset desconhecido: {nome}")
-        for dataset_id in (n for n in pedidos if n in self.specs):
-            spec = self.specs[dataset_id]
-            pasta = raiz / dataset_id
-            if not pasta.is_dir():
-                continue
-            arquivos = select_current(self._arquivos(pasta))
-            if not arquivos:
-                continue
-            descritor = DatasetDescriptor(
-                source_id=SOURCE_ID,
-                dataset_id=dataset_id,
-                alias=spec.alias,
-                partition_keys=list(spec.partition_keys),
-                partition_types=partition_types_for(spec.partition_keys),
-                schema_version=SCHEMA_VERSION,
-            )
-            escritor = LakeWriter(lago / SOURCE_ID / dataset_id, descritor, force=force)
-            with escritor.session():
-                for arquivo in sorted(arquivos):
-                    self._converter_um(escritor, spec, arquivo, resultado)
-        return resultado
 
-    def _converter_um(
-        self,
-        escritor: LakeWriter,
-        spec: DatasetSpec,
-        arquivo: Path,
-        resultado: ConvertResult,
-    ) -> None:
-        try:
-            particoes = spec.partitions_from(arquivo)
-            escrito = escritor.write_duckdb(
-                arquivo,
-                partitions=particoes,
-                separator=spec.separator,
-                encoding=spec.encoding,
-                header=spec.header,
-                contract=spec.resolved_contract(),
-                converter=f"{SOURCE_ID}-fetcher {self.version}",
-                quote='"',
-                escape='"',
-                parallel=False,
-                decimal_comma=spec.decimal_comma,
-                members=spec.members,
-            )
-        except Exception as exc:
-            resultado.errors.append(f"{arquivo.name}: {one_line(exc, ERROR_LIMIT)}")
-            return
-        if escrito.status == "skipped":
-            resultado.skipped += 1
-        else:
-            resultado.converted += 1
-
-
-converter = CamaraConverter(SPECS, version=__version__)
+converter = CamaraConverter(SOURCE_ID, SPECS, version=__version__)
